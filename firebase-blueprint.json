@@ -1,0 +1,272 @@
+{
+  "entities": {
+    "AdminRecord": {
+      "title": "AdminRecord",
+      "description": "Trusted marker document granting Super Admin privileges to a Firebase Auth UID.",
+      "type": "object",
+      "properties": {
+        "email": { "type": "string", "format": "email", "maxLength": 160 },
+        "role": { "type": "string", "enum": ["Super Admin"] },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["email", "role", "createdAt"]
+    },
+    "StaffProfile": {
+      "title": "StaffProfile",
+      "description": "Pengurus/staf RBAC assignment synchronized with Firestore.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "name": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "role": {
+          "type": "string",
+          "enum": [
+            "Super Admin",
+            "Pengurus Pusat",
+            "Pengurus Wilayah",
+            "Pengurus Daerah",
+            "Operator",
+            "Bendahara",
+            "Kasir"
+          ]
+        },
+        "regionScope": { "type": "string", "maxLength": 80 },
+        "status": { "type": "string", "enum": ["AKTIF", "NONAKTIF"] },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "name", "role", "regionScope", "status", "updatedAt"]
+    },
+    "VolunteerRecord": {
+      "title": "VolunteerRecord",
+      "description": "Volunteer and pengurus directory record with cooperative membership willingness.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 64, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "ownerUid": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "ktaNumber": { "type": "string", "maxLength": 64 },
+        "memberId": { "type": "string", "maxLength": 64 },
+        "name": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "position": { "type": "string", "maxLength": 80 },
+        "isPengurus": { "type": "boolean" },
+        "region": { "type": "string", "maxLength": 80 },
+        "city": { "type": "string", "maxLength": 80 },
+        "phone": { "type": "string", "maxLength": 40 },
+        "email": { "type": "string", "maxLength": 160 },
+        "nik": { "type": "string", "maxLength": 20, "pattern": "^[0-9]{16}$" },
+        "bloodType": { "type": "string", "enum": ["A", "B", "AB", "O"] },
+        "specialization": { "type": "string", "maxLength": 100 },
+        "joinedYear": { "type": "string", "maxLength": 10 },
+        "activeStatus": { "type": "string", "enum": ["AKTIF", "SIAGA", "CUTI"] },
+        "address": { "type": "string", "maxLength": 400 },
+        "willingness": {
+          "type": "string",
+          "enum": ["BELUM_MENENTUKAN", "BERSEDIA", "BELUM_BERSEDIA", "ANGGOTA_AKTIF"]
+        },
+        "willingnessNote": { "type": "string", "maxLength": 400 },
+        "missionCount": { "type": "integer" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "id",
+        "ownerUid",
+        "ktaNumber",
+        "name",
+        "position",
+        "isPengurus",
+        "region",
+        "city",
+        "phone",
+        "email",
+        "nik",
+        "bloodType",
+        "specialization",
+        "joinedYear",
+        "activeStatus",
+        "address",
+        "willingness",
+        "missionCount",
+        "updatedAt"
+      ]
+    },
+    "DonationProgram": {
+      "title": "DonationProgram",
+      "description": "Public humanitarian donation program displayed on the portal.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 64, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "category": { "type": "string", "maxLength": 80 },
+        "title": { "type": "string", "maxLength": 160 },
+        "description": { "type": "string", "maxLength": 600 },
+        "collected": { "type": "number" },
+        "target": { "type": "number" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "category", "title", "description", "collected", "target", "updatedAt"]
+    },
+    "RealizationItem": {
+      "title": "RealizationItem",
+      "description": "Publicly audited donation realization ledger record.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 64, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "date": { "type": "string", "maxLength": 40 },
+        "month": { "type": "string", "maxLength": 20 },
+        "category": { "type": "string", "enum": ["Tanggap Darurat", "Peralatan", "Diklat"] },
+        "description": { "type": "string", "maxLength": 300 },
+        "amount": { "type": "number" },
+        "status": { "type": "string", "enum": ["TERVERIFIKASI"] },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "date", "month", "category", "description", "amount", "status", "createdAt"]
+    },
+    "PaymentTransaction": {
+      "title": "PaymentTransaction",
+      "description": "Multi-channel payment record across Donasi, Toko SAR, Simpanan, Angsuran, and Simpanan Awal.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 64, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "ownerUid": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "service": {
+          "type": "string",
+          "enum": ["DONASI", "TOKO_SAR", "SIMPANAN", "ANGSURAN", "SIMPANAN_AWAL"]
+        },
+        "serviceRefId": { "type": "string", "maxLength": 80 },
+        "title": { "type": "string", "maxLength": 200 },
+        "payerName": { "type": "string", "maxLength": 120 },
+        "method": {
+          "type": "string",
+          "enum": ["PAYMENT_GATEWAY", "QRIS_STATIS", "TRANSFER_BANK", "VIRTUAL_ACCOUNT"]
+        },
+        "channelLabel": { "type": "string", "maxLength": 120 },
+        "referenceCode": { "type": "string", "maxLength": 80 },
+        "amount": { "type": "number" },
+        "uniqueCode": { "type": "integer" },
+        "totalAmount": { "type": "number" },
+        "proofFileName": { "type": "string", "maxLength": 160 },
+        "status": {
+          "type": "string",
+          "enum": ["BERHASIL", "MENUNGGU_VERIFIKASI", "MENUNGGU_PEMBAYARAN", "DITOLAK"]
+        },
+        "verifiedBy": { "type": "string", "maxLength": 120 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "id",
+        "ownerUid",
+        "service",
+        "serviceRefId",
+        "title",
+        "payerName",
+        "method",
+        "channelLabel",
+        "referenceCode",
+        "amount",
+        "totalAmount",
+        "status",
+        "createdAt"
+      ]
+    },
+    "StoreOrder": {
+      "title": "StoreOrder",
+      "description": "Toko Perlengkapan SAR order submitted by member or public buyer.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 64, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "ownerUid": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "customer": { "type": "string", "maxLength": 140 },
+        "summary": { "type": "string", "maxLength": 400 },
+        "total": { "type": "number" },
+        "status": {
+          "type": "string",
+          "enum": ["Menunggu Pembayaran", "Diproses", "Dikirim", "Selesai"]
+        },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "ownerUid", "customer", "summary", "total", "status", "createdAt"]
+    },
+    "LoanRequest": {
+      "title": "LoanRequest",
+      "description": "Member financing request with tiered verification statuses.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 64, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "ownerUid": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "memberId": { "type": "string", "maxLength": 64 },
+        "memberName": { "type": "string", "maxLength": 120 },
+        "amount": { "type": "number" },
+        "tenor": { "type": "integer" },
+        "purpose": { "type": "string", "maxLength": 500 },
+        "proposalName": { "type": "string", "maxLength": 160 },
+        "status": {
+          "type": "string",
+          "enum": ["PENDING", "DIVERIFIKASI PENGURUS", "DISETUJUI ADMIN", "PERLU REVISI"]
+        },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "id",
+        "ownerUid",
+        "memberId",
+        "memberName",
+        "amount",
+        "tenor",
+        "purpose",
+        "proposalName",
+        "status",
+        "createdAt"
+      ]
+    },
+    "AppSetting": {
+      "title": "AppSetting",
+      "description": "Publicly readable non-PII cooperative parameters and payment channel configuration.",
+      "type": "object",
+      "properties": {
+        "key": { "type": "string", "enum": ["adminParams", "shuConfig", "paymentConfig"] },
+        "data": { "type": "object" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["key", "data", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/admins/{uid}": {
+      "schema": { "$ref": "#/entities/AdminRecord" },
+      "description": "Trusted Super Admin UID allowlist."
+    },
+    "/staffProfiles/{uid}": {
+      "schema": { "$ref": "#/entities/StaffProfile" },
+      "description": "Role-based staff and pengurus profiles."
+    },
+    "/volunteers/{volunteerId}": {
+      "schema": { "$ref": "#/entities/VolunteerRecord" },
+      "description": "Volunteer and pengurus database records (PII restricted to owner or staff)."
+    },
+    "/programs/{programId}": {
+      "schema": { "$ref": "#/entities/DonationProgram" },
+      "description": "Public humanitarian donation programs."
+    },
+    "/realizations/{realizationId}": {
+      "schema": { "$ref": "#/entities/RealizationItem" },
+      "description": "Public donation realization transparency ledger."
+    },
+    "/paymentTransactions/{txId}": {
+      "schema": { "$ref": "#/entities/PaymentTransaction" },
+      "description": "Cross-service payment records across gateway, QRIS statis, transfer, and VA."
+    },
+    "/storeOrders/{orderId}": {
+      "schema": { "$ref": "#/entities/StoreOrder" },
+      "description": "Toko SAR equipment orders."
+    },
+    "/loans/{loanId}": {
+      "schema": { "$ref": "#/entities/LoanRequest" },
+      "description": "Member financing requests and approvals."
+    },
+    "/settings/{settingId}": {
+      "schema": { "$ref": "#/entities/AppSetting" },
+      "description": "Cooperative parameters, SHU split, and non-secret payment channel settings."
+    }
+  }
+}

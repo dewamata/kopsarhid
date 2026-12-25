@@ -1,4 +1,26 @@
 import React, { createContext, useContext, useEffect, useState } from 'react';
+import { onAuthStateChanged, type User } from 'firebase/auth';
+import {
+  BOOTSTRAPPED_ADMIN_EMAIL,
+  auth,
+  signInWithGoogle,
+  signOutFirebase,
+  testConnection,
+} from '../lib/firebase';
+import {
+  isCurrentUserBootstrappedAdmin,
+  loadCloudPaymentTransactions,
+  loadPublicProgramsAndRealizations,
+  loadPublicSettings,
+  loadUserVolunteers,
+  saveLoanRequestToCloud,
+  savePaymentTxToCloud,
+  saveSettingToCloud,
+  saveStoreOrderToCloud,
+  saveVolunteerToCloud,
+  seedInitialDataToCloud,
+  updatePaymentTxStatusInCloud,
+} from '../services/cloudBackend';
 import {
   DEFAULT_PAYMENT_CONFIG,
   DEFAULT_ROLE_PERMISSIONS,
@@ -233,6 +255,16 @@ interface AppContextValue {
   isMemberMode: boolean;
   currentUser: AuthUser | null;
 
+  // Cloud backend state (Firebase Auth + Firestore)
+  firebaseUser: User | null;
+  authReady: boolean;
+  cloudConnected: boolean;
+  isCloudAdmin: boolean;
+  cloudSyncing: boolean;
+  signInCloud: () => Promise<ActionResult>;
+  signOutCloud: () => Promise<void>;
+  seedCloudDatabase: () => Promise<ActionResult & { count?: number }>;
+
   // Store & public actions
   setMemberMode: (val: boolean) => void;
   addToCart: (productId: string) => void;
@@ -351,6 +383,13 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({
     return getRouteFromPath(hasStaff);
   });
 
+  // Firebase Auth & Firestore connectivity state
+  const [firebaseUser, setFirebaseUser] = useState<User | null>(null);
+  const [authReady, setAuthReady] = useState(false);
+  const [cloudConnected, setCloudConnected] = useState(false);
+  const [isCloudAdmin, setIsCloudAdmin] = useState(false);
+  const [cloudSyncing, setCloudSyncing] = useState(false);
+
   const currentStaff =
     state.activeStaffUsername
       ? state.staffAccounts.find(
@@ -375,6 +414,160 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({
     window.addEventListener('popstate', onPopState);
     return () => window.removeEventListener('popstate', onPopState);
   }, [currentStaff]);
+
+  // Verify Firestore connection and hydrate public settings/programs on mount
+  useEffect(() => {
+    let active = true;
+    (async () => {
+      const ok = await testConnection();
+      if (active) setCloudConnected(ok);
+
+      try {
+        const [publicSettings, publicData] = await Promise.all([
+          loadPublicSettings(),
+          loadPublicProgramsAndRealizations(),
+        ]);
+        if (!active) return;
+        setState((prev) => ({
+          ...prev,
+          adminParams: publicSettings.adminParams ?? prev.adminParams,
+          shuConfig: publicSettings.shuConfig ?? prev.shuConfig,
+          paymentConfig: publicSettings.paymentConfig ?? prev.paymentConfig,
+          programs:
+            publicData.programs.length > 0
+              ? publicData.programs
+              : prev.programs,
+          realizations:
+            publicData.realizations.length > 0
+              ? publicData.realizations
+              : prev.realizations,
+        }));
+      } catch {
+        // Keep local defaults when public collections are empty or offline
+      }
+    })();
+
+    const unsubscribe = onAuthStateChanged(auth, async (user) => {
+      if (!active) return;
+      setFirebaseUser(user);
+      const isBootstrapped = Boolean(
+        user &&
+          user.emailVerified &&
+          user.email?.toLowerCase() === BOOTSTRAPPED_ADMIN_EMAIL.toLowerCase(),
+      );
+      setIsCloudAdmin(isBootstrapped);
+      setAuthReady(true);
+
+      if (user && user.emailVerified) {
+        try {
+          const [cloudVols, cloudTxs] = await Promise.all([
+            loadUserVolunteers(user.uid, isBootstrapped),
+            loadCloudPaymentTransactions(user.uid, isBootstrapped),
+          ]);
+          if (!active) return;
+          setState((prev) => ({
+            ...prev,
+            volunteers: cloudVols.length > 0 ? cloudVols : prev.volunteers,
+            selectedVolunteerId:
+              cloudVols.length > 0 ? cloudVols[0].id : prev.selectedVolunteerId,
+            paymentTransactions:
+              cloudTxs.length > 0 ? cloudTxs : prev.paymentTransactions,
+          }));
+        } catch {
+          // Non-fatal: collections may not be seeded yet
+        }
+      }
+    });
+
+    return () => {
+      active = false;
+      unsubscribe();
+    };
+  }, []);
+
+  const signInCloud = async (): Promise<ActionResult> => {
+    try {
+      const cred = await signInWithGoogle();
+      const user = cred.user;
+      const isBootstrapped = Boolean(
+        user.emailVerified &&
+          user.email?.toLowerCase() === BOOTSTRAPPED_ADMIN_EMAIL.toLowerCase(),
+      );
+      if (isBootstrapped) {
+        setState((prev) => ({
+          ...prev,
+          activeStaffUsername: 'admin',
+        }));
+        setIsCloudAdmin(true);
+        setRoute('admin');
+        try {
+          window.history.pushState({}, '', '/admin');
+        } catch {
+          // Ignore
+        }
+        return {
+          ok: true,
+          message: `Terhubung sebagai Super Admin Cloud (${user.email}).`,
+        };
+      }
+      return {
+        ok: true,
+        message: `Berhasil masuk sebagai ${user.email}.`,
+      };
+    } catch (error) {
+      const msg = error instanceof Error ? error.message : String(error);
+      if (msg.includes('popup-closed-by-user')) {
+        return { ok: false, message: 'Login Google dibatalkan.' };
+      }
+      return {
+        ok: false,
+        message: 'Gagal masuk dengan Google. Silakan coba lagi.',
+      };
+    }
+  };
+
+  const signOutCloud = async (): Promise<void> => {
+    await signOutFirebase();
+    setIsCloudAdmin(false);
+  };
+
+  const seedCloudDatabase = async (): Promise<
+    ActionResult & { count?: number }
+  > => {
+    if (!auth.currentUser || !auth.currentUser.emailVerified) {
+      return {
+        ok: false,
+        message: 'Masuk dengan akun Google terverifikasi terlebih dahulu.',
+      };
+    }
+    setCloudSyncing(true);
+    try {
+      const result = await seedInitialDataToCloud({
+        programs: state.programs,
+        realizations: state.realizations,
+        volunteers: state.volunteers,
+        paymentTransactions: state.paymentTransactions,
+        adminParams: state.adminParams,
+        shuConfig: state.shuConfig,
+        paymentConfig: state.paymentConfig,
+      });
+      return {
+        ok: true,
+        count: result.count,
+        message: `${result.count} dokumen berhasil disinkronkan ke Firestore.`,
+      };
+    } catch (error) {
+      return {
+        ok: false,
+        message:
+          error instanceof Error
+            ? 'Gagal sinkronisasi ke Firestore. Pastikan Anda masuk sebagai Super Admin.'
+            : 'Gagal sinkronisasi ke Firestore.',
+      };
+    } finally {
+      setCloudSyncing(false);
+    }
+  };
 
   const navigate = (nextRoute: AppRoute, sectionId?: string) => {
     let resolvedRoute = nextRoute;
@@ -468,6 +661,10 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({
       orders: [newOrder, ...prev.orders],
       cart: [],
     }));
+    const uid = auth.currentUser?.uid;
+    if (uid && auth.currentUser?.emailVerified) {
+      void saveStoreOrderToCloud(newOrder, uid).catch(() => undefined);
+    }
     return orderId;
   };
 
@@ -586,6 +783,10 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({
       ...prev,
       loans: [newLoan, ...prev.loans],
     }));
+    const uid = auth.currentUser?.uid;
+    if (uid && auth.currentUser?.emailVerified) {
+      void saveLoanRequestToCloud(newLoan, uid).catch(() => undefined);
+    }
     return id;
   };
 
@@ -638,6 +839,9 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({
 
   const updateAdminParams = (params: AdminParameters) => {
     setState((prev) => ({ ...prev, adminParams: params }));
+    if (isCurrentUserBootstrappedAdmin()) {
+      void saveSettingToCloud('adminParams', params).catch(() => undefined);
+    }
   };
 
   const updateAccountRole = (accountId: string, role: UserRole) => {
@@ -651,6 +855,9 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({
 
   const updateShuConfig = (config: ShuConfig) => {
     setState((prev) => ({ ...prev, shuConfig: config }));
+    if (isCurrentUserBootstrappedAdmin()) {
+      void saveSettingToCloud('shuConfig', config).catch(() => undefined);
+    }
   };
 
   const loginStaff = (
@@ -959,6 +1166,10 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({
       registrations: [newRegItem, ...prev.registrations],
       selectedVolunteerId: newRecord.id,
     }));
+    const uid = auth.currentUser?.uid;
+    if (uid && auth.currentUser?.emailVerified) {
+      void saveVolunteerToCloud(newRecord, uid).catch(() => undefined);
+    }
     return newRecord;
   };
 
@@ -966,12 +1177,18 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({
     volunteerId: string,
     patch: Partial<VolunteerRecord>,
   ) => {
+    const existing = state.volunteers.find((v) => v.id === volunteerId);
+    const updated = existing ? { ...existing, ...patch } : null;
     setState((prev) => ({
       ...prev,
       volunteers: prev.volunteers.map((v) =>
         v.id === volunteerId ? { ...v, ...patch } : v,
       ),
     }));
+    const uid = auth.currentUser?.uid;
+    if (updated && uid && auth.currentUser?.emailVerified) {
+      void saveVolunteerToCloud(updated, uid).catch(() => undefined);
+    }
   };
 
   const setVolunteerWillingness = (
@@ -980,6 +1197,15 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({
     note?: string,
   ) => {
     const nowDate = formatShortDate();
+    const existing = state.volunteers.find((v) => v.id === volunteerId);
+    const updated: VolunteerRecord | null = existing
+      ? {
+          ...existing,
+          willingness,
+          willingnessNote: note !== undefined ? note : existing.willingnessNote,
+          willingnessUpdatedAt: nowDate,
+        }
+      : null;
     setState((prev) => ({
       ...prev,
       volunteers: prev.volunteers.map((v) =>
@@ -993,6 +1219,10 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({
           : v,
       ),
     }));
+    const uid = auth.currentUser?.uid;
+    if (updated && uid && auth.currentUser?.emailVerified) {
+      void saveVolunteerToCloud(updated, uid).catch(() => undefined);
+    }
   };
 
   const submitCooperativeTerms = (
@@ -1054,6 +1284,10 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({
       };
     });
 
+    const uid = auth.currentUser?.uid;
+    if (updatedVolunteer && uid && auth.currentUser?.emailVerified) {
+      void saveVolunteerToCloud(updatedVolunteer, uid).catch(() => undefined);
+    }
     return { memberId, volunteer: updatedVolunteer };
   };
 
@@ -1080,6 +1314,10 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({
       ...prev,
       paymentTransactions: [newTx, ...prev.paymentTransactions],
     }));
+    const uid = auth.currentUser?.uid;
+    if (uid && auth.currentUser?.emailVerified) {
+      void savePaymentTxToCloud(newTx, uid).catch(() => undefined);
+    }
     return newTx;
   };
 
@@ -1102,10 +1340,18 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({
           : tx,
       ),
     }));
+    if (isCurrentUserBootstrappedAdmin()) {
+      void updatePaymentTxStatusInCloud(txId, status, verifier).catch(
+        () => undefined,
+      );
+    }
   };
 
   const updatePaymentConfig = (config: PaymentConfig) => {
     setState((prev) => ({ ...prev, paymentConfig: config }));
+    if (isCurrentUserBootstrappedAdmin()) {
+      void saveSettingToCloud('paymentConfig', config).catch(() => undefined);
+    }
   };
 
   const logout = () => {
@@ -1173,6 +1419,14 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({
         updatePaymentConfig,
         loginWithIdentifier,
         logout,
+        firebaseUser,
+        authReady,
+        cloudConnected,
+        isCloudAdmin,
+        cloudSyncing,
+        signInCloud,
+        signOutCloud,
+        seedCloudDatabase,
       }}
     >
       {children}

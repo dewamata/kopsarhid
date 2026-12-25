@@ -1,0 +1,343 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Global default-deny safety net
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // --- Reusable Security Primitives ---
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+    function incoming() {
+      return request.resource.data;
+    }
+    function existing() {
+      return resource.data;
+    }
+    function isSignedIn() {
+      return request.auth != null;
+    }
+    function isVerifiedUser() {
+      return isSignedIn() && request.auth.token.email_verified == true;
+    }
+    function isBootstrappedAdmin() {
+      return isVerifiedUser() && request.auth.token.email == 'dewamata546@gmail.com';
+    }
+    function isAdmin() {
+      return isBootstrappedAdmin() || (
+        isVerifiedUser() && exists(/databases/$(database)/documents/admins/$(request.auth.uid))
+      );
+    }
+    function isStaff() {
+      return isAdmin() || (
+        isVerifiedUser() &&
+        exists(/databases/$(database)/documents/staffProfiles/$(request.auth.uid)) &&
+        get(/databases/$(database)/documents/staffProfiles/$(request.auth.uid)).data.status == 'AKTIF'
+      );
+    }
+
+    // --- Validation Blueprints ---
+    function isValidAdminRecord(data) {
+      return data.keys().hasAll(['email', 'role', 'createdAt']) &&
+        data.keys().hasOnly(['email', 'role', 'createdAt']) &&
+        data.email is string && data.email.size() <= 160 &&
+        data.role == 'Super Admin' &&
+        data.createdAt == request.time;
+    }
+
+    function isValidStaffProfile(data) {
+      return data.keys().hasAll(['uid', 'name', 'role', 'regionScope', 'status', 'updatedAt']) &&
+        data.keys().hasOnly(['uid', 'name', 'role', 'regionScope', 'status', 'updatedAt']) &&
+        isValidId(data.uid) &&
+        data.name is string && data.name.size() >= 2 && data.name.size() <= 120 &&
+        data.role in [
+          'Super Admin',
+          'Pengurus Pusat',
+          'Pengurus Wilayah',
+          'Pengurus Daerah',
+          'Operator',
+          'Bendahara',
+          'Kasir'
+        ] &&
+        data.regionScope is string && data.regionScope.size() >= 2 && data.regionScope.size() <= 80 &&
+        data.status in ['AKTIF', 'NONAKTIF'] &&
+        data.updatedAt == request.time;
+    }
+
+    function isValidVolunteer(data) {
+      return data.keys().hasAll([
+          'id', 'ownerUid', 'ktaNumber', 'name', 'position', 'isPengurus',
+          'region', 'city', 'phone', 'email', 'nik', 'bloodType',
+          'specialization', 'joinedYear', 'activeStatus', 'address',
+          'willingness', 'missionCount', 'updatedAt'
+        ]) &&
+        data.keys().hasOnly([
+          'id', 'ownerUid', 'ktaNumber', 'memberId', 'name', 'position',
+          'isPengurus', 'region', 'city', 'phone', 'email', 'nik', 'bloodType',
+          'specialization', 'joinedYear', 'activeStatus', 'address',
+          'willingness', 'willingnessNote', 'missionCount', 'updatedAt'
+        ]) &&
+        isValidId(data.id) &&
+        isValidId(data.ownerUid) &&
+        data.ktaNumber is string && data.ktaNumber.size() <= 64 &&
+        (!('memberId' in data) || (data.memberId is string && data.memberId.size() <= 64)) &&
+        data.name is string && data.name.size() >= 2 && data.name.size() <= 120 &&
+        data.position is string && data.position.size() <= 80 &&
+        data.isPengurus is bool &&
+        data.region is string && data.region.size() <= 80 &&
+        data.city is string && data.city.size() <= 80 &&
+        data.phone is string && data.phone.size() <= 40 &&
+        data.email is string && data.email.size() <= 160 &&
+        data.nik is string && data.nik.matches('^[0-9]{16}$') &&
+        data.bloodType in ['A', 'B', 'AB', 'O'] &&
+        data.specialization is string && data.specialization.size() <= 100 &&
+        data.joinedYear is string && data.joinedYear.size() <= 10 &&
+        data.activeStatus in ['AKTIF', 'SIAGA', 'CUTI'] &&
+        data.address is string && data.address.size() <= 400 &&
+        data.willingness in ['BELUM_MENENTUKAN', 'BERSEDIA', 'BELUM_BERSEDIA', 'ANGGOTA_AKTIF'] &&
+        (!('willingnessNote' in data) || (data.willingnessNote is string && data.willingnessNote.size() <= 400)) &&
+        data.missionCount is int && data.missionCount >= 0 && data.missionCount <= 10000 &&
+        data.updatedAt == request.time;
+    }
+
+    function isValidProgram(data) {
+      return data.keys().hasAll(['id', 'category', 'title', 'description', 'collected', 'target', 'updatedAt']) &&
+        data.keys().hasOnly(['id', 'category', 'title', 'description', 'collected', 'target', 'updatedAt']) &&
+        isValidId(data.id) &&
+        data.category is string && data.category.size() <= 80 &&
+        data.title is string && data.title.size() <= 160 &&
+        data.description is string && data.description.size() <= 600 &&
+        data.collected is number && data.collected >= 0 &&
+        data.target is number && data.target > 0 &&
+        data.updatedAt == request.time;
+    }
+
+    function isValidRealization(data) {
+      return data.keys().hasAll(['id', 'date', 'month', 'category', 'description', 'amount', 'status', 'createdAt']) &&
+        data.keys().hasOnly(['id', 'date', 'month', 'category', 'description', 'amount', 'status', 'createdAt']) &&
+        isValidId(data.id) &&
+        data.date is string && data.date.size() <= 40 &&
+        data.month is string && data.month.size() <= 20 &&
+        data.category in ['Tanggap Darurat', 'Peralatan', 'Diklat'] &&
+        data.description is string && data.description.size() <= 300 &&
+        data.amount is number && data.amount > 0 &&
+        data.status == 'TERVERIFIKASI' &&
+        data.createdAt == request.time;
+    }
+
+    function isValidPaymentTx(data) {
+      return data.keys().hasAll([
+          'id', 'ownerUid', 'service', 'serviceRefId', 'title', 'payerName',
+          'method', 'channelLabel', 'referenceCode', 'amount', 'totalAmount',
+          'status', 'createdAt'
+        ]) &&
+        data.keys().hasOnly([
+          'id', 'ownerUid', 'service', 'serviceRefId', 'title', 'payerName',
+          'method', 'channelLabel', 'referenceCode', 'amount', 'uniqueCode',
+          'totalAmount', 'proofFileName', 'status', 'verifiedBy', 'createdAt',
+          'updatedAt'
+        ]) &&
+        isValidId(data.id) &&
+        isValidId(data.ownerUid) &&
+        data['service'] in ['DONASI', 'TOKO_SAR', 'SIMPANAN', 'ANGSURAN', 'SIMPANAN_AWAL'] &&
+        data.serviceRefId is string && data.serviceRefId.size() <= 80 &&
+        data.title is string && data.title.size() <= 200 &&
+        data.payerName is string && data.payerName.size() <= 120 &&
+        data.method in ['PAYMENT_GATEWAY', 'QRIS_STATIS', 'TRANSFER_BANK', 'VIRTUAL_ACCOUNT'] &&
+        data.channelLabel is string && data.channelLabel.size() <= 120 &&
+        data.referenceCode is string && data.referenceCode.size() <= 80 &&
+        data.amount is number && data.amount > 0 && data.amount <= 1000000000 &&
+        (!('uniqueCode' in data) || (data.uniqueCode is int && data.uniqueCode >= 0 && data.uniqueCode <= 999)) &&
+        data.totalAmount is number && data.totalAmount >= data.amount && data.totalAmount <= 1000001000 &&
+        (!('proofFileName' in data) || (data.proofFileName is string && data.proofFileName.size() <= 160)) &&
+        data.status in ['BERHASIL', 'MENUNGGU_VERIFIKASI', 'MENUNGGU_PEMBAYARAN', 'DITOLAK'] &&
+        (!('verifiedBy' in data) || (data.verifiedBy is string && data.verifiedBy.size() <= 120)) &&
+        data.createdAt is timestamp &&
+        (!('updatedAt' in data) || data.updatedAt == request.time);
+    }
+
+    function isValidStoreOrder(data) {
+      return data.keys().hasAll(['id', 'ownerUid', 'customer', 'summary', 'total', 'status', 'createdAt']) &&
+        data.keys().hasOnly(['id', 'ownerUid', 'customer', 'summary', 'total', 'status', 'createdAt', 'updatedAt']) &&
+        isValidId(data.id) &&
+        isValidId(data.ownerUid) &&
+        data.customer is string && data.customer.size() <= 140 &&
+        data.summary is string && data.summary.size() <= 400 &&
+        data.total is number && data.total > 0 && data.total <= 500000000 &&
+        data.status in ['Menunggu Pembayaran', 'Diproses', 'Dikirim', 'Selesai'] &&
+        data.createdAt is timestamp &&
+        (!('updatedAt' in data) || data.updatedAt == request.time);
+    }
+
+    function isValidLoanRequest(data) {
+      return data.keys().hasAll([
+          'id', 'ownerUid', 'memberId', 'memberName', 'amount',
+          'tenor', 'purpose', 'proposalName', 'status', 'createdAt'
+        ]) &&
+        data.keys().hasOnly([
+          'id', 'ownerUid', 'memberId', 'memberName', 'amount',
+          'tenor', 'purpose', 'proposalName', 'status', 'createdAt', 'updatedAt'
+        ]) &&
+        isValidId(data.id) &&
+        isValidId(data.ownerUid) &&
+        data.memberId is string && data.memberId.size() <= 64 &&
+        data.memberName is string && data.memberName.size() <= 120 &&
+        data.amount is number && data.amount > 0 && data.amount <= 500000000 &&
+        data.tenor is int && data.tenor >= 1 && data.tenor <= 120 &&
+        data.purpose is string && data.purpose.size() <= 500 &&
+        data.proposalName is string && data.proposalName.size() <= 160 &&
+        data.status in ['PENDING', 'DIVERIFIKASI PENGURUS', 'DISETUJUI ADMIN', 'PERLU REVISI'] &&
+        data.createdAt is timestamp &&
+        (!('updatedAt' in data) || data.updatedAt == request.time);
+    }
+
+    function isValidSetting(data, settingId) {
+      return data.keys().hasAll(['key', 'data', 'updatedAt']) &&
+        data.keys().hasOnly(['key', 'data', 'updatedAt']) &&
+        data.key == settingId &&
+        data.key in ['adminParams', 'shuConfig', 'paymentConfig'] &&
+        data.data is map && data.data.keys().size() <= 20 &&
+        data.updatedAt == request.time;
+    }
+
+    // --- Collection Rules ---
+
+    // Startup connection check document
+    match /test/connection {
+      allow get: if true;
+      allow list, create, update, delete: if false;
+    }
+
+    // Admin UID markers
+    match /admins/{uid} {
+      allow get: if isValidId(uid) && isAdmin();
+      allow list: if isAdmin();
+      allow create: if isValidId(uid) && isAdmin() && isValidAdminRecord(incoming());
+      allow update, delete: if false;
+    }
+
+    // Staff & Pengurus RBAC profiles
+    match /staffProfiles/{uid} {
+      allow get: if isValidId(uid) && (isAdmin() || (isVerifiedUser() && uid == request.auth.uid));
+      allow list: if isAdmin();
+      allow create: if isValidId(uid) && isAdmin() && isValidStaffProfile(incoming()) && incoming().uid == uid;
+      allow update: if isValidId(uid) && isAdmin() && isValidStaffProfile(incoming()) &&
+        incoming().uid == existing().uid &&
+        incoming().diff(existing()).affectedKeys().hasOnly(['name', 'role', 'regionScope', 'status', 'updatedAt']);
+      allow delete: if isValidId(uid) && isAdmin();
+    }
+
+    // Volunteer & Pengurus Database (PII strictly isolated to owner or staff)
+    match /volunteers/{volunteerId} {
+      allow get: if isValidId(volunteerId) && (isStaff() || (isVerifiedUser() && existing().ownerUid == request.auth.uid));
+      allow list: if isStaff() || (isVerifiedUser() && resource.data.ownerUid == request.auth.uid);
+      allow create: if isValidId(volunteerId) && isVerifiedUser() &&
+        isValidVolunteer(incoming()) &&
+        (incoming().ownerUid == request.auth.uid || isStaff());
+      allow update: if isValidId(volunteerId) && isVerifiedUser() &&
+        isValidVolunteer(incoming()) &&
+        incoming().ownerUid == existing().ownerUid &&
+        incoming().id == existing().id && (
+          isAdmin() ||
+          (isStaff() && incoming().diff(existing()).affectedKeys().hasOnly([
+            'position', 'isPengurus', 'region', 'city', 'phone', 'email',
+            'specialization', 'activeStatus', 'address', 'willingness',
+            'willingnessNote', 'memberId', 'updatedAt'
+          ])) ||
+          (existing().ownerUid == request.auth.uid && incoming().diff(existing()).affectedKeys().hasOnly([
+            'phone', 'email', 'city', 'address', 'specialization',
+            'willingness', 'willingnessNote', 'memberId', 'updatedAt'
+          ]))
+        );
+      allow delete: if isValidId(volunteerId) && isAdmin();
+    }
+
+    // Public Donation Programs
+    match /programs/{programId} {
+      allow get: if isValidId(programId);
+      allow list: if true;
+      allow create: if isValidId(programId) && isStaff() && isValidProgram(incoming());
+      allow update: if isValidId(programId) && isStaff() && isValidProgram(incoming()) &&
+        incoming().id == existing().id &&
+        incoming().diff(existing()).affectedKeys().hasOnly(['title', 'description', 'category', 'collected', 'target', 'updatedAt']);
+      allow delete: if isValidId(programId) && isAdmin();
+    }
+
+    // Public Donation Realizations
+    match /realizations/{realizationId} {
+      allow get: if isValidId(realizationId);
+      allow list: if true;
+      allow create: if isValidId(realizationId) && isStaff() && isValidRealization(incoming());
+      allow update, delete: if false;
+    }
+
+    // Cross-service Payment Transactions (non-staff cannot forge BERHASIL on create)
+    match /paymentTransactions/{txId} {
+      allow get: if isValidId(txId) && (isStaff() || (isVerifiedUser() && existing().ownerUid == request.auth.uid));
+      allow list: if isStaff() || (isVerifiedUser() && resource.data.ownerUid == request.auth.uid);
+      allow create: if isValidId(txId) && isVerifiedUser() &&
+        isValidPaymentTx(incoming()) &&
+        incoming().ownerUid == request.auth.uid &&
+        incoming().createdAt == request.time &&
+        (incoming().status in ['MENUNGGU_VERIFIKASI', 'MENUNGGU_PEMBAYARAN'] || isStaff());
+      allow update: if isValidId(txId) && isVerifiedUser() &&
+        isValidPaymentTx(incoming()) &&
+        incoming().ownerUid == existing().ownerUid &&
+        incoming().createdAt == existing().createdAt && (
+          isAdmin() ||
+          (isStaff() && existing().status != 'BERHASIL' &&
+            incoming().diff(existing()).affectedKeys().hasOnly(['status', 'verifiedBy', 'updatedAt']))
+        );
+      allow delete: if false;
+    }
+
+    // Toko SAR Orders
+    match /storeOrders/{orderId} {
+      allow get: if isValidId(orderId) && (isStaff() || (isVerifiedUser() && existing().ownerUid == request.auth.uid));
+      allow list: if isStaff() || (isVerifiedUser() && resource.data.ownerUid == request.auth.uid);
+      allow create: if isValidId(orderId) && isVerifiedUser() &&
+        isValidStoreOrder(incoming()) &&
+        incoming().ownerUid == request.auth.uid &&
+        incoming().status == 'Menunggu Pembayaran' &&
+        incoming().createdAt == request.time;
+      allow update: if isValidId(orderId) && isStaff() &&
+        isValidStoreOrder(incoming()) &&
+        incoming().ownerUid == existing().ownerUid &&
+        incoming().createdAt == existing().createdAt &&
+        existing().status != 'Selesai' &&
+        incoming().diff(existing()).affectedKeys().hasOnly(['status', 'updatedAt']);
+      allow delete: if isValidId(orderId) && isAdmin();
+    }
+
+    // Cooperative Loan Requests
+    match /loans/{loanId} {
+      allow get: if isValidId(loanId) && (isStaff() || (isVerifiedUser() && existing().ownerUid == request.auth.uid));
+      allow list: if isStaff() || (isVerifiedUser() && resource.data.ownerUid == request.auth.uid);
+      allow create: if isValidId(loanId) && isVerifiedUser() &&
+        isValidLoanRequest(incoming()) &&
+        incoming().ownerUid == request.auth.uid &&
+        incoming().status == 'PENDING' &&
+        incoming().createdAt == request.time;
+      allow update: if isValidId(loanId) && isVerifiedUser() &&
+        isValidLoanRequest(incoming()) &&
+        incoming().ownerUid == existing().ownerUid &&
+        incoming().createdAt == existing().createdAt && (
+          isAdmin() ||
+          (isStaff() && existing().status != 'DISETUJUI ADMIN' &&
+            incoming().status in ['DIVERIFIKASI PENGURUS', 'PERLU REVISI'] &&
+            incoming().diff(existing()).affectedKeys().hasOnly(['status', 'updatedAt']))
+        );
+      allow delete: if false;
+    }
+
+    // Public non-PII cooperative parameters & payment channel config
+    match /settings/{settingId} {
+      allow get: if isValidId(settingId) && settingId in ['adminParams', 'shuConfig', 'paymentConfig'];
+      allow list: if isStaff();
+      allow create, update: if isValidId(settingId) && isAdmin() && isValidSetting(incoming(), settingId);
+      allow delete: if false;
+    }
+  }
+}

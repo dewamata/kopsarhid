@@ -1,5 +1,13 @@
 import React, { useEffect, useMemo, useState } from 'react';
-import { FileSpreadsheet, KeyRound, Lock, Plus, ShieldCheck, Users } from 'lucide-react';
+import {
+  Cloud,
+  FileSpreadsheet,
+  KeyRound,
+  Lock,
+  Plus,
+  ShieldCheck,
+  Users,
+} from 'lucide-react';
 import { useApp } from '../context/AppContext';
 import {
   FINANCE_SNAPSHOTS,
@@ -45,7 +53,16 @@ export const PanelAdminView: React.FC = () => {
     updateLoanStatus,
     shuConfig,
     updateShuConfig,
+    firebaseUser,
+    cloudSyncing,
+    signInCloud,
+    seedCloudDatabase,
   } = useApp();
+
+  const [cloudFeedback, setCloudFeedback] = useState<{
+    ok: boolean;
+    message: string;
+  } | null>(null);
 
   const canValidateMembers = hasPermission('validasi_anggota');
   const canManageOrders = hasPermission('pesanan_toko');
@@ -364,6 +381,30 @@ export const PanelAdminView: React.FC = () => {
                 </button>
                 <button
                   type="button"
+                  disabled={cloudSyncing}
+                  onClick={async () => {
+                    setCloudFeedback(null);
+                    if (!firebaseUser) {
+                      const res = await signInCloud();
+                      setCloudFeedback(res);
+                      return;
+                    }
+                    const res = await seedCloudDatabase();
+                    setCloudFeedback(res);
+                  }}
+                  className="inline-flex items-center gap-gutter-xs bg-charcoal-muted text-on-charcoal border border-outline px-gutter-md py-gutter-xs min-h-10 rounded-sm font-body text-label-lg hover:border-on-charcoal whitespace-nowrap disabled:opacity-60"
+                >
+                  <Cloud className="w-4 h-4" aria-hidden="true" />
+                  <span>
+                    {cloudSyncing
+                      ? 'Menyinkronkan...'
+                      : firebaseUser
+                        ? 'Sinkronkan Data ke Cloud'
+                        : 'Hubungkan Cloud (Google)'}
+                  </span>
+                </button>
+                <button
+                  type="button"
                   onClick={() => {
                     setPwFeedback(null);
                     setOldPassword('');
@@ -379,6 +420,19 @@ export const PanelAdminView: React.FC = () => {
               </div>
             )}
           </div>
+
+          {cloudFeedback && (
+            <div
+              role={cloudFeedback.ok ? 'status' : 'alert'}
+              className={`mt-gutter-md px-gutter-md py-gutter-xs rounded-sm font-body text-label-sm ${
+                cloudFeedback.ok
+                  ? 'bg-success-container text-on-success-container'
+                  : 'bg-error-container text-on-error-container'
+              }`}
+            >
+              {cloudFeedback.message}
+            </div>
+          )}
 
           {/* 4-Column Metric Strip */}
           <div className="pt-gutter-lg grid grid-cols-2 lg:grid-cols-4 gap-gutter-md">

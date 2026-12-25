@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Eye, EyeOff, KeyRound, ShieldCheck } from 'lucide-react';
+import { Cloud, Eye, EyeOff, KeyRound, ShieldCheck } from 'lucide-react';
 import { useApp } from '../context/AppContext';
 import { PERMISSION_LIST, STAFF_ROLES } from '../data/seed';
 import { BrandLogo } from '../components/BrandLogo';
@@ -16,12 +16,24 @@ const ROLE_SAMPLE_CREDENTIALS = [
 ] as const;
 
 export const AdminLoginView: React.FC = () => {
-  const { loginStaff, rolePermissions, navigate } = useApp();
+  const {
+    loginStaff,
+    rolePermissions,
+    navigate,
+    signInCloud,
+    firebaseUser,
+    isCloudAdmin,
+  } = useApp();
 
   const [username, setUsername] = useState('admin');
   const [password, setPassword] = useState('');
   const [showPassword, setShowPassword] = useState(false);
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
+  const [cloudMsg, setCloudMsg] = useState<{
+    ok: boolean;
+    message: string;
+  } | null>(null);
+  const [cloudLoading, setCloudLoading] = useState(false);
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
@@ -30,6 +42,15 @@ export const AdminLoginView: React.FC = () => {
     if (!result.ok) {
       setErrorMsg(result.message);
     }
+  };
+
+  const handleGoogleLogin = async () => {
+    setErrorMsg(null);
+    setCloudMsg(null);
+    setCloudLoading(true);
+    const res = await signInCloud();
+    setCloudLoading(false);
+    setCloudMsg(res);
   };
 
   const handleQuickFill = (user: string) => {
@@ -157,6 +178,40 @@ export const AdminLoginView: React.FC = () => {
                 <span>Masuk ke Panel Admin</span>
               </button>
             </form>
+
+            <div className="flex flex-col gap-gutter-xs pt-gutter-sm border-t border-outline-variant">
+              <button
+                type="button"
+                disabled={cloudLoading}
+                onClick={handleGoogleLogin}
+                className="w-full inline-flex items-center justify-center gap-gutter-xs bg-surface text-on-surface border border-charcoal px-gutter-lg py-gutter-sm min-h-[44px] rounded-sm font-body text-label-lg hover:bg-charcoal hover:text-on-charcoal disabled:opacity-60"
+              >
+                <Cloud className="w-4 h-4" aria-hidden="true" />
+                <span>
+                  {cloudLoading
+                    ? 'Menghubungkan...'
+                    : 'Masuk dengan Google (Cloud Backend)'}
+                </span>
+              </button>
+              {firebaseUser && (
+                <p className="font-body text-label-sm text-on-surface-variant text-center">
+                  Terhubung: {firebaseUser.email}{' '}
+                  {isCloudAdmin ? '(Super Admin Cloud)' : ''}
+                </p>
+              )}
+              {cloudMsg && (
+                <div
+                  role={cloudMsg.ok ? 'status' : 'alert'}
+                  className={`p-gutter-sm rounded-sm font-body text-label-sm ${
+                    cloudMsg.ok
+                      ? 'bg-success-container text-on-success-container'
+                      : 'bg-error-container text-on-error-container'
+                  }`}
+                >
+                  {cloudMsg.message}
+                </div>
+              )}
+            </div>
 
             {/* Quick Fill Demo Accounts */}
             <div className="bg-paper border border-outline p-gutter-md rounded-sm flex flex-col gap-gutter-sm">
