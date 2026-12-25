@@ -1,0 +1,974 @@
+<!DOCTYPE html><html lang="id" class="scroll-smooth"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Panel Pengurus &amp; Admin — KSU SAR Hidayatullah</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="77a0d5d8cbb7d29a===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#C2410C',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#FFDBCE',
+        'on-primary-container': '#370E00',
+        'accent': '#EA580C',
+        'on-accent': '#212121',
+        'charcoal': '#1A1C1F',
+        'on-charcoal': '#FFFFFF',
+        'charcoal-muted': '#2F3034',
+        'paper': '#F0F0F4',
+        'on-paper': '#1A1C1F',
+        'surface': '#FFFFFF',
+        'on-surface': '#1A1C1F',
+        'surface-variant': '#E2E2E6',
+        'on-surface-variant': '#45474A',
+        'outline': '#C6C6CA',
+        'outline-variant': '#E2E2E6',
+        'success': '#15803D',
+        'on-success': '#FFFFFF',
+        'success-container': '#DCFCE7',
+        'on-success-container': '#14532D',
+        'warning': '#B45309',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FEF3C7',
+        'on-warning-container': '#78350F',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFDAD6',
+        'on-error-container': '#410002',
+      },
+      borderRadius: {
+        'none': '0px',
+        'sm': '2px',
+        'DEFAULT': '2px',
+        'md': '4px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '56px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Chakra Petch"', 'sans-serif'],
+        'headline': ['"Chakra Petch"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"IBM Plex Mono"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['48px', { lineHeight: '54px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['32px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '30px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '21px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.25px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.5px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.5px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block; width: 1em; height: 1em; line-height: 1 !important;
+      box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="min-h-screen flex flex-col">
+
+    <!-- Top Navigation Bar (Shell parity) -->
+    <header class="sticky top-0 z-40 bg-charcoal text-on-charcoal border-b border-charcoal-muted">
+      <div class="max-w-[1280px] mx-auto px-gutter-lg h-16 flex items-center justify-between gap-gutter-md">
+        <a href="../beranda-publik/BerandaPublik.html" class="flex items-center gap-gutter-sm shrink-0">
+          <span class="inline-flex items-center justify-center w-9 h-9 bg-primary text-on-primary rounded-sm font-headline text-title-md">SH</span>
+          <div class="flex flex-col">
+            <span class="font-headline text-title-md text-on-charcoal leading-none" data-design-text-token="title-md">SAR HIDAYATULLAH</span>
+            <span class="font-label text-label-sm text-outline uppercase leading-none mt-gutter-xs" data-design-text-token="label-sm">KSU &amp; PORTAL PUBLIK</span>
+          </div>
+        </a>
+
+        <nav aria-label="Navigasi Utama" class="hidden lg:flex items-center gap-gutter-lg">
+          <a href="../beranda-publik/BerandaPublik.html" class="font-body text-label-lg text-outline hover:text-on-charcoal transition-colors duration-state-change">Beranda</a>
+          <a href="../toko-sar/TokoSar.html" class="font-body text-label-lg text-outline hover:text-on-charcoal transition-colors duration-state-change">Toko SAR</a>
+          <a href="../dashboard-anggota/DashboardAnggota.html" class="font-body text-label-lg text-outline hover:text-on-charcoal transition-colors duration-state-change">Portal Anggota</a>
+          <a href="#operasional" class="font-body text-label-lg text-on-charcoal border-b-2 border-accent pb-gutter-xs">Panel Pengurus &amp; Admin</a>
+        </nav>
+
+        <div class="hidden md:flex items-center gap-gutter-sm shrink-0">
+          <span class="inline-flex items-center px-gutter-sm py-gutter-xs bg-primary-container text-on-primary-container rounded-sm font-label text-label-sm uppercase">SUPER ADMIN · PENGURUS</span>
+        </div>
+
+        <button type="button" onclick="document.getElementById(&#39;modalDrawer&#39;).showModal()" aria-label="Buka menu navigasi" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" class="lg:hidden inline-flex items-center justify-center w-10 h-10 bg-charcoal text-on-charcoal border border-charcoal-muted rounded-sm">
+          <span class="material-symbols-outlined text-[22px]" aria-hidden="true">menu</span>
+        </button>
+      </div>
+    </header>
+
+    <main class="flex-1">
+
+      <!-- Band 1: Operational Control Header & KPI Strip (Charcoal Polarity) -->
+      <section class="bg-charcoal text-on-charcoal border-b border-charcoal-muted">
+        <div class="max-w-[1280px] mx-auto px-gutter-lg py-gutter-xl">
+          <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-gutter-lg pb-gutter-lg border-b border-charcoal-muted">
+            <div class="flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-md text-primary-container uppercase" data-design-text-token="label-md">KENDALI OPERASIONAL KOPERASI</span>
+              <h1 class="font-headline text-headline-lg text-on-charcoal" data-design-text-token="headline-lg">Panel Pengurus &amp; Super Admin</h1>
+              <p class="font-body text-body-md text-outline max-w-2xl">
+                Validasi pendaftaran anggota relawan, kelola pesanan toko &amp; mutasi tabungan, lakukan verifikasi berjenjang pinjaman, dan konfigurasikan rumus pembagian SHU otomatis.
+              </p>
+            </div>
+          </div>
+
+          <!-- 4-Column Metric Strip -->
+          <div class="pt-gutter-lg grid grid-cols-2 lg:grid-cols-4 gap-gutter-md">
+            <div class="border-l border-charcoal-muted pl-gutter-md">
+              <span class="font-label text-label-sm text-outline uppercase block" data-design-text-token="label-sm">PENDAFTAR PENDING</span>
+              <span class="font-headline text-title-lg text-primary-container tabular-nums mt-gutter-xs block" data-design-text-token="title-lg">4 Relawan</span>
+            </div>
+            <div class="border-l border-charcoal-muted pl-gutter-md">
+              <span class="font-label text-label-sm text-outline uppercase block" data-design-text-token="label-sm">PESANAN TOKO AKTIF</span>
+              <span class="font-headline text-title-lg text-on-charcoal tabular-nums mt-gutter-xs block" data-design-text-token="title-lg">6 Pesanan</span>
+            </div>
+            <div class="border-l border-charcoal-muted pl-gutter-md">
+              <span class="font-label text-label-sm text-outline uppercase block" data-design-text-token="label-sm">ANTREAN PINJAMAN</span>
+              <span class="font-headline text-title-lg text-on-charcoal tabular-nums mt-gutter-xs block" data-design-text-token="title-lg">3 Pengajuan</span>
+            </div>
+            <div class="border-l border-charcoal-muted pl-gutter-md">
+              <span class="font-label text-label-sm text-outline uppercase block" data-design-text-token="label-sm">SHU BERSIH (2026)</span>
+              <span class="font-headline text-title-lg text-on-charcoal tabular-nums mt-gutter-xs block" data-design-text-token="title-lg">Rp 145.000.000</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Band 2: Tabbed Operations (Validasi Anggota, Pesanan Toko, Input Tabungan) (Paper Polarity) -->
+      <section id="operasional" class="bg-paper text-on-paper border-b border-outline">
+        <div class="max-w-[1280px] mx-auto px-gutter-lg py-section">
+
+          <div class="flex flex-wrap items-center gap-gutter-xs mb-gutter-lg" role="tablist" aria-label="Modul Operasional Pengurus">
+            <button type="button" role="tab" aria-selected="true" onclick="switchOpsTab(&#39;tabValidasi&#39;, this)" class="ops-tab bg-charcoal text-on-charcoal border border-charcoal px-gutter-md py-gutter-sm min-h-10 rounded-sm font-label text-label-sm uppercase">
+              1. Validasi Anggota Baru
+            </button>
+            <button type="button" role="tab" aria-selected="false" onclick="switchOpsTab(&#39;tabPesanan&#39;, this)" class="ops-tab bg-surface text-on-surface border border-outline px-gutter-md py-gutter-sm min-h-10 rounded-sm font-label text-label-sm uppercase hover:border-charcoal">
+              2. Manajemen Pesanan Toko
+            </button>
+            <button type="button" role="tab" aria-selected="false" onclick="switchOpsTab(&#39;tabTabungan&#39;, this)" class="ops-tab bg-surface text-on-surface border border-outline px-gutter-md py-gutter-sm min-h-10 rounded-sm font-label text-label-sm uppercase hover:border-charcoal">
+              3. Input Setoran / Penarikan Tabungan
+            </button>
+            <button type="button" role="tab" aria-selected="false" onclick="switchOpsTab(&#39;tabManajemen&#39;, this)" class="ops-tab bg-surface text-on-surface border border-outline px-gutter-md py-gutter-sm min-h-10 rounded-sm font-label text-label-sm uppercase hover:border-charcoal">
+              4. Parameter &amp; Manajemen Akun
+            </button>
+          </div>
+
+          <!-- Tab 1: Validasi Pendaftaran Anggota Baru -->
+          <div id="tabValidasi" class="ops-panel bg-surface border border-outline rounded-sm">
+            <header class="p-gutter-lg border-b border-outline flex items-center justify-between gap-gutter-md">
+              <div>
+                <span class="font-label text-label-sm text-primary uppercase">VERIFIKASI KTP / KTA RELAWAN</span>
+                <h2 class="font-headline text-headline-md text-on-surface mt-gutter-xs">Antrean Pendaftaran Anggota</h2>
+              </div>
+            </header>
+
+            <div class="w-full overflow-x-auto bg-surface">
+              <table class="w-full border-collapse text-left bg-surface">
+                <thead>
+                  <tr class="border-b border-outline bg-paper">
+                    <th scope="col" class="py-gutter-sm px-gutter-md font-label text-label-md text-on-surface-variant uppercase">Nama &amp; NIK</th>
+                    <th scope="col" class="py-gutter-sm px-gutter-md font-label text-label-md text-on-surface-variant uppercase">Wilayah SAR</th>
+                    <th scope="col" class="py-gutter-sm px-gutter-md font-label text-label-md text-on-surface-variant uppercase">Kontak WA</th>
+                    <th scope="col" class="py-gutter-sm px-gutter-md font-label text-label-md text-on-surface-variant uppercase">Status</th>
+                    <th scope="col" class="py-gutter-sm px-gutter-md font-label text-label-md text-on-surface-variant uppercase text-right">Tindakan</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-outline-variant bg-surface">
+                  <tr class="hover:bg-paper transition-colors duration-state-change">
+                    <td class="py-gutter-md px-gutter-md">
+                      <span class="font-headline text-title-md text-on-surface block">Muhammad Ridwan</span>
+                      <span class="font-label text-label-sm text-on-surface-variant tabular-nums">NIK: 3276011405960004</span>
+                    </td>
+                    <td class="py-gutter-md px-gutter-md font-body text-body-md text-on-surface">DKI Jakarta &amp; Depok</td>
+                    <td class="py-gutter-md px-gutter-md font-label text-label-md text-on-surface-variant tabular-nums">0812-8834-1120</td>
+                    <td class="py-gutter-md px-gutter-md">
+                      <span id="status-reg-1" class="inline-flex items-center px-gutter-sm py-gutter-xs bg-warning-container text-on-warning-container rounded-sm font-label text-label-sm uppercase">PENDING</span>
+                    </td>
+                    <td class="py-gutter-md px-gutter-md text-right whitespace-nowrap">
+                      <button type="button" onclick="approveReg(&#39;status-reg-1&#39;, this)" class="inline-flex items-center justify-center bg-primary text-on-primary px-gutter-md py-gutter-xs min-h-10 rounded-sm font-body text-label-lg hover:bg-charcoal hover:text-on-charcoal">Aktifkan Anggota</button>
+                    </td>
+                  </tr>
+                  <tr class="hover:bg-paper transition-colors duration-state-change">
+                    <td class="py-gutter-md px-gutter-md">
+                      <span class="font-headline text-title-md text-on-surface block">Siti Nurhaliza</span>
+                      <span class="font-label text-label-sm text-on-surface-variant tabular-nums">NIK: 5316025208990001</span>
+                    </td>
+                    <td class="py-gutter-md px-gutter-md font-body text-body-md text-on-surface">Nusa Tenggara Timur</td>
+                    <td class="py-gutter-md px-gutter-md font-label text-label-md text-on-surface-variant tabular-nums">0852-3910-4482</td>
+                    <td class="py-gutter-md px-gutter-md">
+                      <span id="status-reg-2" class="inline-flex items-center px-gutter-sm py-gutter-xs bg-warning-container text-on-warning-container rounded-sm font-label text-label-sm uppercase">PENDING</span>
+                    </td>
+                    <td class="py-gutter-md px-gutter-md text-right whitespace-nowrap">
+                      <button type="button" onclick="approveReg(&#39;status-reg-2&#39;, this)" class="inline-flex items-center justify-center bg-primary text-on-primary px-gutter-md py-gutter-xs min-h-10 rounded-sm font-body text-label-lg hover:bg-charcoal hover:text-on-charcoal">Aktifkan Anggota</button>
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- Tab 2: Manajemen Pesanan Toko SAR -->
+          <div id="tabPesanan" hidden class="ops-panel bg-surface border border-outline rounded-sm">
+            <header class="p-gutter-lg border-b border-outline">
+              <span class="font-label text-label-sm text-primary uppercase">E-COMMERCE PERLENGKAPAN SAR</span>
+              <h2 class="font-headline text-headline-md text-on-surface mt-gutter-xs">Daftar Pesanan &amp; Pembaruan Status</h2>
+            </header>
+
+            <div class="w-full overflow-x-auto bg-surface">
+              <table class="w-full border-collapse text-left bg-surface">
+                <thead>
+                  <tr class="border-b border-outline bg-paper">
+                    <th scope="col" class="py-gutter-sm px-gutter-md font-label text-label-md text-on-surface-variant uppercase">Order ID</th>
+                    <th scope="col" class="py-gutter-sm px-gutter-md font-label text-label-md text-on-surface-variant uppercase">Pemesan</th>
+                    <th scope="col" class="py-gutter-sm px-gutter-md font-label text-label-md text-on-surface-variant uppercase text-right">Total Bayar</th>
+                    <th scope="col" class="py-gutter-sm px-gutter-md font-label text-label-md text-on-surface-variant uppercase">Status Pesanan</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-outline-variant bg-surface">
+                  <tr class="hover:bg-paper transition-colors duration-state-change">
+                    <td class="py-gutter-md px-gutter-md font-label text-label-md text-on-surface tabular-nums">#KSU-2026-089</td>
+                    <td class="py-gutter-md px-gutter-md font-body text-body-md text-on-surface">Ahmad Fauzan (Anggota) — Seragam PDL + Helm Rescue</td>
+                    <td class="py-gutter-md px-gutter-md font-label text-label-md text-on-surface tabular-nums text-right">Rp 420.000</td>
+                    <td class="py-gutter-md px-gutter-md">
+                      <select aria-label="Status pesanan 089" class="border border-outline rounded-sm px-gutter-sm py-gutter-xs font-body text-body-md bg-surface">
+                        <option selected>Menunggu Pembayaran</option>
+                        <option>Diproses</option>
+                        <option>Dikirim</option>
+                        <option>Selesai</option>
+                      </select>
+                    </td>
+                  </tr>
+                  <tr class="hover:bg-paper transition-colors duration-state-change">
+                    <td class="py-gutter-md px-gutter-md font-label text-label-md text-on-surface tabular-nums">#KSU-2026-088</td>
+                    <td class="py-gutter-md px-gutter-md font-body text-body-md text-on-surface">Hendra Wijaya (Anggota) — Tas Medis MFR 35L</td>
+                    <td class="py-gutter-md px-gutter-md font-label text-label-md text-on-surface tabular-nums text-right">Rp 445.000</td>
+                    <td class="py-gutter-md px-gutter-md">
+                      <select aria-label="Status pesanan 088" class="border border-outline rounded-sm px-gutter-sm py-gutter-xs font-body text-body-md bg-surface">
+                        <option>Menunggu Pembayaran</option>
+                        <option selected>Diproses</option>
+                        <option>Dikirim</option>
+                        <option>Selesai</option>
+                      </select>
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- Tab 3: Input Setoran / Penarikan Tabungan -->
+          <div id="tabTabungan" hidden class="ops-panel bg-surface border border-outline rounded-sm p-gutter-lg">
+            <header class="pb-gutter-md border-b border-outline mb-gutter-lg">
+              <span class="font-label text-label-sm text-primary uppercase">PENCATATAN KAS KOPERASI</span>
+              <h2 class="font-headline text-headline-md text-on-surface mt-gutter-xs">Input Setoran / Penarikan Tabungan Anggota</h2>
+            </header>
+
+            <form onsubmit="submitSavingTrx(event)" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-gutter-md items-end">
+              <div>
+                <label for="trxMember" class="block font-label text-label-sm text-on-surface-variant uppercase mb-gutter-xs">Anggota</label>
+                <select id="trxMember" class="w-full border border-outline rounded-sm px-gutter-md py-gutter-sm font-body text-body-md bg-paper">
+                  <option>Ahmad Fauzan (KSU-SAR-0142)</option>
+                  <option>Hendra Wijaya (KSU-SAR-0089)</option>
+                </select>
+              </div>
+              <div>
+                <label for="trxType" class="block font-label text-label-sm text-on-surface-variant uppercase mb-gutter-xs">Jenis &amp; Tipe</label>
+                <select id="trxType" class="w-full border border-outline rounded-sm px-gutter-md py-gutter-sm font-body text-body-md bg-paper">
+                  <option>Sukarela — SETOR</option>
+                  <option>Sukarela — TARIK</option>
+                  <option>Wajib — SETOR</option>
+                  <option>Pokok — SETOR</option>
+                </select>
+              </div>
+              <div>
+                <label for="trxNominal" class="block font-label text-label-sm text-on-surface-variant uppercase mb-gutter-xs">Nominal (Rp)</label>
+                <input id="trxNominal" type="number" min="10000" value="250000" class="w-full border border-outline rounded-sm px-gutter-md py-gutter-sm font-label text-body-md tabular-nums bg-paper">
+              </div>
+              <div>
+                <button type="submit" class="w-full bg-primary text-on-primary px-gutter-lg py-gutter-sm min-h-[44px] rounded-sm font-body text-label-lg hover:bg-charcoal hover:text-on-charcoal">Catat Transaksi</button>
+              </div>
+            </form>
+
+            <div id="savingTrxSuccess" hidden class="mt-gutter-md bg-success-container text-on-success-container p-gutter-md rounded-sm font-body text-body-md">
+              Transaksi tabungan berhasil dicatat dan saldo berjalan anggota telah diperbarui otomatis.
+            </div>
+          </div>
+
+          <!-- Tab 4: Parameter Pinjaman & Manajemen Akun (Super Admin) -->
+          <div id="tabManajemen" hidden class="ops-panel grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-start">
+            <div class="lg:col-span-5 bg-surface border border-outline rounded-sm p-gutter-lg">
+              <header class="pb-gutter-md border-b border-outline mb-gutter-md">
+                <span class="font-label text-label-sm text-primary uppercase">KEBIJAKAN SUPER ADMIN</span>
+                <h2 class="font-headline text-title-lg text-on-surface mt-gutter-xs">Parameter Pinjaman &amp; Simpanan</h2>
+              </header>
+              <form onsubmit="saveAdminParams(event)" class="flex flex-col gap-gutter-md">
+                <div class="grid grid-cols-2 gap-gutter-sm">
+                  <div>
+                    <label for="paramMargin" class="block font-label text-label-sm text-on-surface-variant uppercase mb-gutter-xs">Jasa / Margin (%/Bln)</label>
+                    <input id="paramMargin" type="number" step="0.1" value="1.0" class="w-full border border-outline rounded-sm px-gutter-sm py-gutter-xs font-label text-body-md tabular-nums bg-paper">
+                  </div>
+                  <div>
+                    <label for="paramWajib" class="block font-label text-label-sm text-on-surface-variant uppercase mb-gutter-xs">Simpanan Wajib (Rp)</label>
+                    <input id="paramWajib" type="number" step="10000" value="100000" class="w-full border border-outline rounded-sm px-gutter-sm py-gutter-xs font-label text-body-md tabular-nums bg-paper">
+                  </div>
+                </div>
+                <div>
+                  <label for="paramPlafon" class="block font-label text-label-sm text-on-surface-variant uppercase mb-gutter-xs">Plafon Maksimal Pinjaman (Rp)</label>
+                  <input id="paramPlafon" type="number" step="500000" value="25000000" class="w-full border border-outline rounded-sm px-gutter-sm py-gutter-xs font-label text-body-md tabular-nums bg-paper">
+                </div>
+                <div>
+                  <label for="paramTenor" class="block font-label text-label-sm text-on-surface-variant uppercase mb-gutter-xs">Pilihan Tenor Aktif</label>
+                  <input id="paramTenor" type="text" value="3, 6, 12, 24 Bulan" class="w-full border border-outline rounded-sm px-gutter-sm py-gutter-xs font-body text-body-md bg-paper">
+                </div>
+                <div id="paramSuccessMsg" hidden class="bg-success-container text-on-success-container p-gutter-sm rounded-sm font-body text-body-md">
+                  Parameter pinjaman &amp; simpanan wajib berhasil diperbarui untuk seluruh akun anggota.
+                </div>
+                <button type="submit" class="w-full bg-primary text-on-primary px-gutter-md py-gutter-sm min-h-10 rounded-sm font-body text-label-lg hover:bg-charcoal hover:text-on-charcoal">
+                  Simpan Parameter Sistem
+                </button>
+              </form>
+            </div>
+
+            <div class="lg:col-span-7 bg-surface border border-outline rounded-sm">
+              <header class="p-gutter-lg border-b border-outline">
+                <span class="font-label text-label-sm text-primary uppercase">KONTROL AKSES PERAN (RBAC)</span>
+                <h2 class="font-headline text-title-lg text-on-surface mt-gutter-xs">Manajemen Akun Pengurus &amp; Anggota</h2>
+              </header>
+              <div class="w-full overflow-x-auto bg-surface">
+                <table class="w-full border-collapse text-left bg-surface">
+                  <thead>
+                    <tr class="border-b border-outline bg-paper">
+                      <th scope="col" class="py-gutter-sm px-gutter-md font-label text-label-md text-on-surface-variant uppercase">Nama &amp; ID</th>
+                      <th scope="col" class="py-gutter-sm px-gutter-md font-label text-label-md text-on-surface-variant uppercase">Peran</th>
+                      <th scope="col" class="py-gutter-sm px-gutter-md font-label text-label-md text-on-surface-variant uppercase">Status</th>
+                    </tr>
+                  </thead>
+                  <tbody class="divide-y divide-outline-variant bg-surface">
+                    <tr>
+                      <td class="py-gutter-md px-gutter-md">
+                        <span class="font-headline text-title-md text-on-surface block">Ust. Ridwan Kamil</span>
+                        <span class="font-label text-label-sm text-on-surface-variant tabular-nums">PGR-SAR-0018 · Pusat</span>
+                      </td>
+                      <td class="py-gutter-md px-gutter-md">
+                        <select aria-label="Peran Ridwan Kamil" class="border border-outline rounded-sm px-gutter-sm py-gutter-xs font-body text-body-md bg-surface">
+                          <option selected>Pengurus Koperasi</option>
+                          <option>Super Admin</option>
+                          <option>Anggota Relawan</option>
+                        </select>
+                      </td>
+                      <td class="py-gutter-md px-gutter-md">
+                        <span class="inline-flex items-center px-gutter-sm py-gutter-xs bg-success-container text-on-success-container rounded-sm font-label text-label-sm uppercase">AKTIF</span>
+                      </td>
+                    </tr>
+                    <tr>
+                      <td class="py-gutter-md px-gutter-md">
+                        <span class="font-headline text-title-md text-on-surface block">Ahmad Fauzan</span>
+                        <span class="font-label text-label-sm text-on-surface-variant tabular-nums">KSU-SAR-0142 · Depok</span>
+                      </td>
+                      <td class="py-gutter-md px-gutter-md">
+                        <select aria-label="Peran Ahmad Fauzan" class="border border-outline rounded-sm px-gutter-sm py-gutter-xs font-body text-body-md bg-surface">
+                          <option selected>Anggota Relawan</option>
+                          <option>Pengurus Koperasi</option>
+                          <option>Super Admin</option>
+                        </select>
+                      </td>
+                      <td class="py-gutter-md px-gutter-md">
+                        <span class="inline-flex items-center px-gutter-sm py-gutter-xs bg-success-container text-on-success-container rounded-sm font-label text-label-sm uppercase">AKTIF</span>
+                      </td>
+                    </tr>
+                    <tr>
+                      <td class="py-gutter-md px-gutter-md">
+                        <span class="font-headline text-title-md text-on-surface block">Hendra Wijaya</span>
+                        <span class="font-label text-label-sm text-on-surface-variant tabular-nums">KSU-SAR-0089 · Jawa Barat</span>
+                      </td>
+                      <td class="py-gutter-md px-gutter-md">
+                        <select aria-label="Peran Hendra Wijaya" class="border border-outline rounded-sm px-gutter-sm py-gutter-xs font-body text-body-md bg-surface">
+                          <option selected>Anggota Relawan</option>
+                          <option>Pengurus Koperasi</option>
+                          <option>Super Admin</option>
+                        </select>
+                      </td>
+                      <td class="py-gutter-md px-gutter-md">
+                        <span class="inline-flex items-center px-gutter-sm py-gutter-xs bg-success-container text-on-success-container rounded-sm font-label text-label-sm uppercase">AKTIF</span>
+                      </td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- Band 3: Alur Persetujuan Pinjaman & Konfigurasi Rumus SHU Otomatis (Surface Polarity) -->
+      <section class="bg-surface text-on-surface">
+        <div class="max-w-[1280px] mx-auto px-gutter-lg py-section">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-start">
+
+            <!-- Left 7 Cols: Workflow Persetujuan Pinjaman -->
+            <div class="lg:col-span-7 bg-surface border border-outline rounded-sm">
+              <header class="p-gutter-lg border-b border-outline bg-paper">
+                <span class="font-label text-label-sm text-primary uppercase">VERIFIKASI PENGURUS &amp; FINAL ADMIN</span>
+                <h2 class="font-headline text-headline-md text-on-surface mt-gutter-xs">Persetujuan Pengajuan Pinjaman</h2>
+              </header>
+
+              <div class="divide-y divide-outline-variant">
+                <!-- Loan 1 -->
+                <article class="p-gutter-lg flex flex-col gap-gutter-md">
+                  <div class="flex flex-wrap items-start justify-between gap-gutter-sm">
+                    <div>
+                      <span class="font-label text-label-sm text-primary uppercase">#PJM-2026-024 · PROPOSAL TERLAMPIR</span>
+                      <h3 class="font-headline text-title-lg text-on-surface mt-gutter-xs">Hendra Wijaya — Rp 8.000.000 (12 Bulan)</h3>
+                      <p class="font-body text-body-md text-on-surface-variant mt-gutter-xs">Tujuan: Pengadaan peralatan jahit seragam taktis mitra KSU.</p>
+                    </div>
+                    <span id="loan-status-1" class="inline-flex items-center px-gutter-sm py-gutter-xs bg-warning-container text-on-warning-container rounded-sm font-label text-label-sm uppercase">DIVERIFIKASI PENGURUS</span>
+                  </div>
+                  <div class="flex flex-wrap items-center gap-gutter-sm">
+                    <button type="button" onclick="approveLoan(&#39;loan-status-1&#39;, &#39;DISETUJUI ADMIN&#39;)" class="bg-primary text-on-primary px-gutter-md py-gutter-xs min-h-10 rounded-sm font-body text-label-lg hover:bg-charcoal hover:text-on-charcoal">Setujui Akhir (Admin)</button>
+                    <button type="button" onclick="approveLoan(&#39;loan-status-1&#39;, &#39;PERLU REVISI&#39;)" class="bg-surface text-on-surface border border-charcoal px-gutter-md py-gutter-xs min-h-10 rounded-sm font-body text-label-lg hover:bg-paper">Minta Revisi</button>
+                  </div>
+                </article>
+
+                <!-- Loan 2 -->
+                <article class="p-gutter-lg flex flex-col gap-gutter-md">
+                  <div class="flex flex-wrap items-start justify-between gap-gutter-sm">
+                    <div>
+                      <span class="font-label text-label-sm text-primary uppercase">#PJM-2026-025 · PROPOSAL TERLAMPIR</span>
+                      <h3 class="font-headline text-title-lg text-on-surface mt-gutter-xs">Ahmad Fauzan — Rp 6.000.000 (12 Bulan)</h3>
+                      <p class="font-body text-body-md text-on-surface-variant mt-gutter-xs">Tujuan: Modal usaha logistik &amp; sembako posko wilayah Depok.</p>
+                    </div>
+                    <span id="loan-status-2" class="inline-flex items-center px-gutter-sm py-gutter-xs bg-paper text-on-surface border border-outline rounded-sm font-label text-label-sm uppercase">PENDING</span>
+                  </div>
+                  <div class="flex flex-wrap items-center gap-gutter-sm">
+                    <button type="button" onclick="approveLoan(&#39;loan-status-2&#39;, &#39;DIVERIFIKASI PENGURUS&#39;)" class="bg-charcoal text-on-charcoal px-gutter-md py-gutter-xs min-h-10 rounded-sm font-body text-label-lg hover:bg-primary">Verifikasi Pengurus</button>
+                    <button type="button" onclick="approveLoan(&#39;loan-status-2&#39;, &#39;DISETUJUI ADMIN&#39;)" class="bg-primary text-on-primary px-gutter-md py-gutter-xs min-h-10 rounded-sm font-body text-label-lg hover:bg-charcoal hover:text-on-charcoal">Setujui Akhir (Admin)</button>
+                  </div>
+                </article>
+              </div>
+            </div>
+
+            <!-- Right 5 Cols: Konfigurasi Persentase SHU Otomatis (Super Admin) -->
+            <div class="lg:col-span-5 bg-paper border border-charcoal rounded-sm p-gutter-lg flex flex-col gap-gutter-md">
+              <header class="pb-gutter-sm border-b border-outline">
+                <span class="font-label text-label-sm text-primary uppercase">KONFIGURASI SUPER ADMIN</span>
+                <h2 class="font-headline text-headline-md text-on-surface mt-gutter-xs">Alokasi SHU Otomatis (100%)</h2>
+              </header>
+
+              <form onsubmit="submitShu(event)" class="flex flex-col gap-gutter-sm">
+                <div>
+                  <label for="totalShuInput" class="block font-label text-label-sm text-on-surface-variant uppercase mb-gutter-xs">Total SHU Bersih 2026 (Rp)</label>
+                  <input id="totalShuInput" type="number" value="145000000" oninput="recalcShu()" class="w-full border border-outline rounded-sm px-gutter-md py-gutter-xs font-label text-body-md tabular-nums bg-surface">
+                </div>
+
+                <div class="grid grid-cols-2 gap-gutter-sm pt-gutter-xs">
+                  <div>
+                    <label for="shuCadangan" class="block font-label text-label-sm text-on-surface-variant uppercase mb-gutter-xs">Cadangan (%)</label>
+                    <input id="shuCadangan" type="number" min="0" max="100" value="20" oninput="recalcShu()" class="shu-pct w-full border border-outline rounded-sm px-gutter-sm py-gutter-xs font-label text-body-md tabular-nums bg-surface">
+                  </div>
+                  <div>
+                    <label for="shuModal" class="block font-label text-label-sm text-on-surface-variant uppercase mb-gutter-xs">Jasa Modal (%)</label>
+                    <input id="shuModal" type="number" min="0" max="100" value="25" oninput="recalcShu()" class="shu-pct w-full border border-outline rounded-sm px-gutter-sm py-gutter-xs font-label text-body-md tabular-nums bg-surface">
+                  </div>
+                  <div>
+                    <label for="shuUsaha" class="block font-label text-label-sm text-on-surface-variant uppercase mb-gutter-xs">Jasa Usaha (%)</label>
+                    <input id="shuUsaha" type="number" min="0" max="100" value="25" oninput="recalcShu()" class="shu-pct w-full border border-outline rounded-sm px-gutter-sm py-gutter-xs font-label text-body-md tabular-nums bg-surface">
+                  </div>
+                  <div>
+                    <label for="shuPengurus" class="block font-label text-label-sm text-on-surface-variant uppercase mb-gutter-xs">Dana Pengurus (%)</label>
+                    <input id="shuPengurus" type="number" min="0" max="100" value="10" oninput="recalcShu()" class="shu-pct w-full border border-outline rounded-sm px-gutter-sm py-gutter-xs font-label text-body-md tabular-nums bg-surface">
+                  </div>
+                  <div>
+                    <label for="shuPendidikan" class="block font-label text-label-sm text-on-surface-variant uppercase mb-gutter-xs">Pendidikan (%)</label>
+                    <input id="shuPendidikan" type="number" min="0" max="100" value="10" oninput="recalcShu()" class="shu-pct w-full border border-outline rounded-sm px-gutter-sm py-gutter-xs font-label text-body-md tabular-nums bg-surface">
+                  </div>
+                  <div>
+                    <label for="shuSosial" class="block font-label text-label-sm text-on-surface-variant uppercase mb-gutter-xs">Sosial / SAR (%)</label>
+                    <input id="shuSosial" type="number" min="0" max="100" value="10" oninput="recalcShu()" class="shu-pct w-full border border-outline rounded-sm px-gutter-sm py-gutter-xs font-label text-body-md tabular-nums bg-surface">
+                  </div>
+                </div>
+
+                <div class="bg-surface border border-outline p-gutter-md rounded-sm mt-gutter-xs flex items-center justify-between">
+                  <span class="font-label text-label-sm text-on-surface-variant uppercase">TOTAL PERSENTASE</span>
+                  <span id="shuTotalPct" class="font-headline text-title-md text-on-success-container tabular-nums">100% (VALID)</span>
+                </div>
+
+                <div class="bg-charcoal text-on-charcoal p-gutter-md rounded-sm flex flex-col gap-gutter-xs">
+                  <div class="flex items-center justify-between font-label text-label-sm">
+                    <span class="text-outline">ALOKASI JASA MODAL</span>
+                    <span id="shuModalNominal" class="text-on-charcoal tabular-nums">Rp 36.250.000</span>
+                  </div>
+                  <div class="flex items-center justify-between font-label text-label-sm">
+                    <span class="text-outline">ALOKASI JASA USAHA</span>
+                    <span id="shuUsahaNominal" class="text-primary-container tabular-nums">Rp 36.250.000</span>
+                  </div>
+                </div>
+
+                <div id="shuSuccessMsg" hidden class="bg-success-container text-on-success-container p-gutter-md rounded-sm font-body text-body-md">
+                  Rumus &amp; distribusi SHU tahun buku 2026 berhasil dikalkulasi ke 412 akun anggota.
+                </div>
+
+                <button type="submit" class="mt-gutter-xs w-full bg-primary text-on-primary px-gutter-lg py-gutter-sm min-h-[44px] rounded-sm font-body text-label-lg hover:bg-charcoal hover:text-on-charcoal">
+                  Hitung &amp; Distribusikan SHU
+                </button>
+              </form>
+            </div>
+
+          </div>
+        </div>
+      </section>
+
+      <!-- Band 4: Pemantauan Keuangan & Ekspor Laporan Bulanan (Paper Polarity) -->
+      <section id="keuangan" class="bg-paper text-on-paper border-t border-outline">
+        <div class="max-w-[1280px] mx-auto px-gutter-lg py-section flex flex-col gap-gutter-lg">
+
+          <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-gutter-md">
+            <div>
+              <span class="font-label text-label-md text-primary uppercase" data-design-text-token="label-md">PEMANTAUAN KEUANGAN KSU</span>
+              <h2 class="font-headline text-headline-lg text-on-paper mt-gutter-xs" data-design-text-token="headline-lg">Neraca Kas, Arus Dana &amp; Laporan Bulanan</h2>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-gutter-sm">
+              <select id="financeMonthFilter" aria-label="Pilih periode bulan laporan" onchange="filterFinanceMonth()" class="border border-outline rounded-sm pl-gutter-md pr-gutter-xl py-gutter-xs min-h-10 font-body text-body-md bg-surface text-on-surface">
+                <option value="Desember 2026" selected>Desember 2026</option>
+                <option value="November 2026">November 2026</option>
+                <option value="Oktober 2026">Oktober 2026</option>
+              </select>
+
+              <button type="button" onclick="openExportModal()" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center gap-gutter-xs bg-primary text-on-primary px-gutter-lg py-gutter-xs min-h-10 rounded-sm font-body text-label-lg hover:bg-charcoal hover:text-on-charcoal transition-colors duration-state-change">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">summarize</span>
+                <span data-design-text-token="label-lg">Export Laporan Bulanan</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- 4 Financial Position Summary Cards -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-gutter-md">
+            <div class="bg-surface border border-outline rounded-sm p-gutter-md flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-sm text-on-surface-variant uppercase">TOTAL DANA SIMPANAN</span>
+              <span id="finSimpanan" class="font-headline text-title-lg text-on-surface tabular-nums">Rp 418.500.000</span>
+              <span class="font-body text-body-md text-on-success-container">+4,2% dari bulan lalu</span>
+            </div>
+            <div class="bg-surface border border-outline rounded-sm p-gutter-md flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-sm text-on-surface-variant uppercase">PIUTANG PINJAMAN AKTIF</span>
+              <span id="finPiutang" class="font-headline text-title-lg text-on-surface tabular-nums">Rp 164.250.000</span>
+              <span class="font-body text-body-md text-on-surface-variant">18 Pinjaman · Kolektibilitas 99,2%</span>
+            </div>
+            <div class="bg-surface border border-outline rounded-sm p-gutter-md flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-sm text-on-surface-variant uppercase">OMZET TOKO SAR</span>
+              <span id="finOmzet" class="font-headline text-title-lg text-primary tabular-nums">Rp 34.820.000</span>
+              <span class="font-body text-body-md text-on-surface-variant">Margin bersih Rp 6.964.000</span>
+            </div>
+            <div class="bg-charcoal text-on-charcoal border border-charcoal-muted rounded-sm p-gutter-md flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-sm text-outline uppercase">SALDO KAS &amp; BANK KSU</span>
+              <span id="finKas" class="font-headline text-title-lg text-primary-container tabular-nums">Rp 289.070.000</span>
+              <span class="font-body text-body-md text-outline">Likuiditas siap salur</span>
+            </div>
+          </div>
+
+          <!-- 4 Financial Health Ratio Metrics -->
+          <div class="bg-surface border border-outline rounded-sm p-gutter-md grid grid-cols-2 lg:grid-cols-4 gap-gutter-md">
+            <div class="border-l border-outline-variant pl-gutter-md flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-sm text-on-surface-variant uppercase">RASIO LIKUIDITAS</span>
+              <span class="font-headline text-title-md text-on-success-container tabular-nums">69,1%</span>
+              <span class="font-body text-body-md text-on-surface-variant">Aman (batas min. 25%)</span>
+            </div>
+            <div class="border-l border-outline-variant pl-gutter-md flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-sm text-on-surface-variant uppercase">RASIO PEMBIAYAAN (FDR)</span>
+              <span class="font-headline text-title-md text-on-surface tabular-nums">39,3%</span>
+              <span class="font-body text-body-md text-on-surface-variant">Ruang ekspansi pinjaman</span>
+            </div>
+            <div class="border-l border-outline-variant pl-gutter-md flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-sm text-on-surface-variant uppercase">NPF / KREDIT BERMASALAH</span>
+              <span class="font-headline text-title-md text-on-success-container tabular-nums">0,8%</span>
+              <span class="font-body text-body-md text-on-surface-variant">17 dari 18 pinjaman lancar</span>
+            </div>
+            <div class="border-l border-outline-variant pl-gutter-md flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-sm text-on-surface-variant uppercase">MARGIN BERSIH TOKO</span>
+              <span class="font-headline text-title-md text-primary tabular-nums">20,0%</span>
+              <span class="font-body text-body-md text-on-surface-variant">Kontribusi SHU unit usaha</span>
+            </div>
+          </div>
+
+          <!-- Balance Sheet (Neraca Keuangan KSU: Aktiva vs Pasiva & Ekuitas) -->
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-gutter-lg items-stretch">
+            <!-- Left: Aktiva (Aset) -->
+            <div class="bg-surface border border-outline rounded-sm flex flex-col">
+              <header class="p-gutter-md border-b border-outline bg-paper flex items-center justify-between">
+                <div>
+                  <span class="font-label text-label-sm text-primary uppercase">NERACA KEUANGAN · POSISI ASET</span>
+                  <h3 class="font-headline text-title-lg text-on-surface mt-gutter-xs">Aktiva (Harta Koperasi)</h3>
+                </div>
+                <span class="font-label text-label-sm text-on-surface-variant uppercase">DES 2026</span>
+              </header>
+              <div class="p-gutter-md flex-1 flex flex-col justify-between gap-gutter-md">
+                <dl class="divide-y divide-outline-variant">
+                  <div class="py-gutter-sm flex items-center justify-between gap-gutter-sm">
+                    <dt class="font-body text-body-md text-on-surface">Kas &amp; Bank (BSI 712-345-6789)</dt>
+                    <dd class="font-label text-label-md text-on-surface tabular-nums">Rp 289.070.000</dd>
+                  </div>
+                  <div class="py-gutter-sm flex items-center justify-between gap-gutter-sm">
+                    <dt class="font-body text-body-md text-on-surface">Piutang Pinjaman Anggota</dt>
+                    <dd class="font-label text-label-md text-on-surface tabular-nums">Rp 164.250.000</dd>
+                  </div>
+                  <div class="py-gutter-sm flex items-center justify-between gap-gutter-sm">
+                    <dt class="font-body text-body-md text-on-surface">Persediaan Barang Toko SAR</dt>
+                    <dd class="font-label text-label-md text-on-surface tabular-nums">Rp 72.180.000</dd>
+                  </div>
+                  <div class="py-gutter-sm flex items-center justify-between gap-gutter-sm">
+                    <dt class="font-body text-body-md text-on-surface">Aset Tetap &amp; Perlengkapan Posko</dt>
+                    <dd class="font-label text-label-md text-on-surface tabular-nums">Rp 38.000.000</dd>
+                  </div>
+                </dl>
+                <div class="bg-charcoal text-on-charcoal p-gutter-md rounded-sm flex items-center justify-between">
+                  <span class="font-label text-label-sm text-outline uppercase">TOTAL AKTIVA</span>
+                  <span class="font-headline text-title-md text-primary-container tabular-nums">Rp 563.500.000</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Right: Pasiva & Ekuitas -->
+            <div class="bg-surface border border-outline rounded-sm flex flex-col">
+              <header class="p-gutter-md border-b border-outline bg-paper flex items-center justify-between">
+                <div>
+                  <span class="font-label text-label-sm text-primary uppercase">NERACA KEUANGAN · KEWAJIBAN &amp; MODAL</span>
+                  <h3 class="font-headline text-title-lg text-on-surface mt-gutter-xs">Pasiva &amp; Ekuitas</h3>
+                </div>
+                <span class="inline-flex items-center px-gutter-sm py-gutter-xs bg-success-container text-on-success-container rounded-sm font-label text-label-sm uppercase">SEIMBANG</span>
+              </header>
+              <div class="p-gutter-md flex-1 flex flex-col justify-between gap-gutter-md">
+                <dl class="divide-y divide-outline-variant">
+                  <div class="py-gutter-sm flex items-center justify-between gap-gutter-sm">
+                    <dt class="font-body text-body-md text-on-surface">Simpanan Sukarela Anggota</dt>
+                    <dd class="font-label text-label-md text-on-surface tabular-nums">Rp 214.500.000</dd>
+                  </div>
+                  <div class="py-gutter-sm flex items-center justify-between gap-gutter-sm">
+                    <dt class="font-body text-body-md text-on-surface">Simpanan Pokok &amp; Wajib</dt>
+                    <dd class="font-label text-label-md text-on-surface tabular-nums">Rp 204.000.000</dd>
+                  </div>
+                  <div class="py-gutter-sm flex items-center justify-between gap-gutter-sm">
+                    <dt class="font-body text-body-md text-on-surface">Dana Cadangan &amp; Sosial SAR</dt>
+                    <dd class="font-label text-label-md text-on-surface tabular-nums">Rp 43.500.000</dd>
+                  </div>
+                  <div class="py-gutter-sm flex items-center justify-between gap-gutter-sm">
+                    <dt class="font-body text-body-md text-on-surface">Utang Pemasok Toko SAR</dt>
+                    <dd class="font-label text-label-md text-on-surface tabular-nums">Rp 12.500.000</dd>
+                  </div>
+                  <div class="py-gutter-sm flex items-center justify-between gap-gutter-sm">
+                    <dt class="font-body text-body-md text-on-surface">SHU Tahun Berjalan (2026)</dt>
+                    <dd class="font-label text-label-md text-on-surface tabular-nums">Rp 89.000.000</dd>
+                  </div>
+                </dl>
+                <div class="bg-charcoal text-on-charcoal p-gutter-md rounded-sm flex items-center justify-between">
+                  <span class="font-label text-label-sm text-outline uppercase">TOTAL PASIVA &amp; EKUITAS</span>
+                  <span class="font-headline text-title-md text-primary-container tabular-nums">Rp 563.500.000</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Monthly Cashflow & Ledger Table -->
+          <div class="bg-surface border border-outline rounded-sm">
+            <header class="p-gutter-lg border-b border-outline flex flex-wrap items-center justify-between gap-gutter-sm">
+              <div>
+                <span class="font-label text-label-sm text-primary uppercase">BUKU KAS UMUM BULANAN</span>
+                <h3 id="ledgerPeriodTitle" class="font-headline text-title-lg text-on-surface mt-gutter-xs">Mutasi Arus Kas — Desember 2026</h3>
+              </div>
+              <span class="font-label text-label-sm text-on-surface-variant uppercase tabular-nums">REKENING BSI: 712-345-6789</span>
+            </header>
+
+            <div class="w-full overflow-x-auto bg-surface">
+              <table class="w-full border-collapse text-left bg-surface">
+                <thead>
+                  <tr class="border-b border-outline bg-paper">
+                    <th scope="col" class="py-gutter-sm px-gutter-md font-label text-label-md text-on-surface-variant uppercase">Tanggal</th>
+                    <th scope="col" class="py-gutter-sm px-gutter-md font-label text-label-md text-on-surface-variant uppercase">Pos Keuangan &amp; Keterangan</th>
+                    <th scope="col" class="py-gutter-sm px-gutter-md font-label text-label-md text-on-surface-variant uppercase">Kategori</th>
+                    <th scope="col" class="py-gutter-sm px-gutter-md font-label text-label-md text-on-surface-variant uppercase text-right">Masuk</th>
+                    <th scope="col" class="py-gutter-sm px-gutter-md font-label text-label-md text-on-surface-variant uppercase text-right">Keluar</th>
+                    <th scope="col" class="py-gutter-sm px-gutter-md font-label text-label-md text-on-surface-variant uppercase text-right">Saldo Kas</th>
+                  </tr>
+                </thead>
+                <tbody id="financeLedgerBody" class="divide-y divide-outline-variant bg-surface">
+                  <tr>
+                    <td class="py-gutter-md px-gutter-md font-label text-label-md text-on-surface-variant tabular-nums">22 Des 2026</td>
+                    <td class="py-gutter-md px-gutter-md font-body text-body-md text-on-surface">Rekap Setoran Simpanan Wajib &amp; Sukarela (42 Anggota)</td>
+                    <td class="py-gutter-md px-gutter-md"><span class="inline-flex items-center px-gutter-sm py-gutter-xs bg-paper text-on-paper rounded-sm font-label text-label-sm uppercase">SIMPANAN</span></td>
+                    <td class="py-gutter-md px-gutter-md font-label text-label-md text-on-success-container tabular-nums text-right">+Rp 14.200.000</td>
+                    <td class="py-gutter-md px-gutter-md font-label text-label-md text-on-surface-variant tabular-nums text-right">—</td>
+                    <td class="py-gutter-md px-gutter-md font-label text-label-md text-on-surface tabular-nums text-right">Rp 289.070.000</td>
+                  </tr>
+                  <tr>
+                    <td class="py-gutter-md px-gutter-md font-label text-label-md text-on-surface-variant tabular-nums">19 Des 2026</td>
+                    <td class="py-gutter-md px-gutter-md font-body text-body-md text-on-surface">Pencairan Pinjaman Modal Usaha (#PJM-2026-024)</td>
+                    <td class="py-gutter-md px-gutter-md"><span class="inline-flex items-center px-gutter-sm py-gutter-xs bg-warning-container text-on-warning-container rounded-sm font-label text-label-sm uppercase">PINJAMAN</span></td>
+                    <td class="py-gutter-md px-gutter-md font-label text-label-md text-on-surface-variant tabular-nums text-right">—</td>
+                    <td class="py-gutter-md px-gutter-md font-label text-label-md text-on-error-container tabular-nums text-right">-Rp 8.000.000</td>
+                    <td class="py-gutter-md px-gutter-md font-label text-label-md text-on-surface tabular-nums text-right">Rp 274.870.000</td>
+                  </tr>
+                  <tr>
+                    <td class="py-gutter-md px-gutter-md font-label text-label-md text-on-surface-variant tabular-nums">15 Des 2026</td>
+                    <td class="py-gutter-md px-gutter-md font-body text-body-md text-on-surface">Setoran Penjualan Perlengkapan SAR Batch #12</td>
+                    <td class="py-gutter-md px-gutter-md"><span class="inline-flex items-center px-gutter-sm py-gutter-xs bg-paper text-on-paper rounded-sm font-label text-label-sm uppercase">TOKO SAR</span></td>
+                    <td class="py-gutter-md px-gutter-md font-label text-label-md text-on-success-container tabular-nums text-right">+Rp 18.450.000</td>
+                    <td class="py-gutter-md px-gutter-md font-label text-label-md text-on-surface-variant tabular-nums text-right">—</td>
+                    <td class="py-gutter-md px-gutter-md font-label text-label-md text-on-surface tabular-nums text-right">Rp 282.870.000</td>
+                  </tr>
+                  <tr>
+                    <td class="py-gutter-md px-gutter-md font-label text-label-md text-on-surface-variant tabular-nums">10 Des 2026</td>
+                    <td class="py-gutter-md px-gutter-md font-body text-body-md text-on-surface">Penerimaan Angsuran Pokok &amp; Jasa Anggota</td>
+                    <td class="py-gutter-md px-gutter-md"><span class="inline-flex items-center px-gutter-sm py-gutter-xs bg-paper text-on-paper rounded-sm font-label text-label-sm uppercase">ANGSURAN</span></td>
+                    <td class="py-gutter-md px-gutter-md font-label text-label-md text-on-success-container tabular-nums text-right">+Rp 11.620.000</td>
+                    <td class="py-gutter-md px-gutter-md font-label text-label-md text-on-surface-variant tabular-nums text-right">—</td>
+                    <td class="py-gutter-md px-gutter-md font-label text-label-md text-on-surface tabular-nums text-right">Rp 264.420.000</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Footer (Shell parity) -->
+    <footer class="bg-charcoal text-on-charcoal border-t border-charcoal-muted">
+      <div class="max-w-[1280px] mx-auto px-gutter-lg py-gutter-lg flex flex-col sm:flex-row items-center justify-between gap-gutter-md">
+        <span class="font-body text-body-md text-outline">Copyright © 2026 SAR Hidayatullah Pusat &amp; Koperasi Serba Usaha (KSU).</span>
+        <span class="font-label text-label-sm text-outline uppercase tabular-nums">SK POTENSI BASARNAS: B/868/BNP.02.01/II/BSN-2022</span>
+      </div>
+    </footer>
+
+  </div>
+
+  <!-- Mobile Navigation Drawer -->
+  <dialog id="modalDrawer" data-component-id="modal-drawer" data-component-type="modal" data-component-variant="drawer" aria-labelledby="modal-drawer-title" class="bg-charcoal text-on-charcoal border-l border-charcoal-muted p-0 w-full max-w-sm min-h-screen ml-auto mr-0 my-0 backdrop:bg-charcoal/70">
+    <header class="flex items-center justify-between p-gutter-lg border-b border-charcoal-muted">
+      <h2 id="modal-drawer-title" class="font-headline text-title-lg text-on-charcoal">Menu Pengurus &amp; Admin</h2>
+      <button type="button" onclick="document.getElementById(&#39;modalDrawer&#39;).close()" aria-label="Tutup menu" class="inline-flex items-center justify-center w-9 h-9 border border-charcoal-muted text-on-charcoal rounded-sm">
+        <span class="material-symbols-outlined text-[20px]" aria-hidden="true">close</span>
+      </button>
+    </header>
+    <nav class="p-gutter-lg flex flex-col gap-gutter-sm">
+      <a href="../beranda-publik/BerandaPublik.html" class="font-body text-body-lg text-on-charcoal py-gutter-sm border-b border-charcoal-muted">Beranda Publik</a>
+      <a href="../toko-sar/TokoSar.html" class="font-body text-body-lg text-on-charcoal py-gutter-sm border-b border-charcoal-muted">Toko SAR</a>
+      <a href="../dashboard-anggota/DashboardAnggota.html" class="font-body text-body-lg text-on-charcoal py-gutter-sm border-b border-charcoal-muted">Portal Anggota</a>
+      <a href="#operasional" onclick="document.getElementById(&#39;modalDrawer&#39;).close()" class="font-body text-body-lg text-accent py-gutter-sm border-b border-charcoal-muted">Panel Pengurus &amp; Admin</a>
+    </nav>
+  </dialog>
+
+  <!-- Modal Pratinjau & Export Laporan Bulanan -->
+  <dialog id="modalLaporanBulanan" data-component-id="modal-standard" data-component-type="modal" data-component-variant="standard" aria-labelledby="modal-export-title" class="bg-surface text-on-surface border border-charcoal p-0 w-full max-w-2xl rounded-sm backdrop:bg-charcoal/70">
+    <header class="flex items-center justify-between p-gutter-lg border-b border-outline bg-charcoal text-on-charcoal">
+      <div>
+        <span class="font-label text-label-sm text-primary-container uppercase">LAPORAN KEUANGAN RESMI KSU</span>
+        <h2 id="modal-export-title" class="font-headline text-title-lg text-on-charcoal mt-gutter-xs">Export Laporan Bulanan — <span id="exportMonthLabel">Desember 2026</span></h2>
+      </div>
+      <button type="button" onclick="document.getElementById(&#39;modalLaporanBulanan&#39;).close()" aria-label="Tutup modal" class="inline-flex items-center justify-center w-9 h-9 border border-charcoal-muted text-on-charcoal rounded-sm">
+        <span class="material-symbols-outlined text-[20px]" aria-hidden="true">close</span>
+      </button>
+    </header>
+
+    <div class="p-gutter-lg flex flex-col gap-gutter-md">
+      <div class="bg-paper border border-outline p-gutter-md rounded-sm flex flex-col gap-gutter-sm">
+        <div class="flex items-center justify-between border-b border-outline pb-gutter-xs">
+          <span class="font-label text-label-sm text-on-surface-variant uppercase">RINGKASAN NERACA PERIODE</span>
+          <span id="exportPeriodBadge" class="font-label text-label-sm text-primary uppercase">DESEMBER 2026</span>
+        </div>
+        <div class="grid grid-cols-2 gap-gutter-sm font-body text-body-md">
+          <div>
+            <span class="text-on-surface-variant block">Total Simpanan Anggota</span>
+            <strong id="expSimpanan" class="font-label text-on-surface tabular-nums">Rp 418.500.000</strong>
+          </div>
+          <div>
+            <span class="text-on-surface-variant block">Piutang Pinjaman Berjalan</span>
+            <strong id="expPiutang" class="font-label text-on-surface tabular-nums">Rp 164.250.000</strong>
+          </div>
+          <div>
+            <span class="text-on-surface-variant block">Omzet Toko SAR</span>
+            <strong id="expOmzet" class="font-label text-on-surface tabular-nums">Rp 34.820.000</strong>
+          </div>
+          <div>
+            <span class="text-on-surface-variant block">Saldo Kas &amp; Bank KSU</span>
+            <strong id="expKas" class="font-label text-primary tabular-nums">Rp 289.070.000</strong>
+          </div>
+        </div>
+      </div>
+
+      <div>
+        <label for="exportFormat" class="block font-label text-label-sm text-on-surface-variant uppercase mb-gutter-xs">Format Dokumen Laporan</label>
+        <select id="exportFormat" class="w-full border border-outline rounded-sm px-gutter-md py-gutter-sm font-body text-body-md bg-surface">
+          <option value="PDF">Laporan Keuangan Lengkap &amp; Neraca (PDF)</option>
+          <option value="XLSX">Buku Kas Umum &amp; Mutasi Anggota (Excel / XLSX)</option>
+          <option value="CSV">Rekapitulasi Transaksi &amp; SHU (CSV)</option>
+        </select>
+      </div>
+
+      <div id="exportSuccessMsg" hidden class="bg-success-container text-on-success-container p-gutter-md rounded-sm font-body text-body-md">
+        Paket laporan bulanan siap! Gunakan menu <strong>Export</strong> pada bilah alat kanvas untuk mengunduh arsip lengkap.
+      </div>
+
+      <footer class="flex items-center justify-end gap-gutter-sm pt-gutter-md border-t border-outline">
+        <button type="button" onclick="document.getElementById(&#39;modalLaporanBulanan&#39;).close()" class="bg-surface text-on-surface border border-charcoal px-gutter-md py-gutter-sm min-h-10 rounded-sm font-body text-label-lg hover:bg-paper">Tutup</button>
+        <button type="button" onclick="submitExportReport()" class="bg-primary text-on-primary px-gutter-lg py-gutter-sm min-h-10 rounded-sm font-body text-label-lg hover:bg-charcoal hover:text-on-charcoal">Siapkan Laporan Bulanan</button>
+      </footer>
+    </div>
+  </dialog>
+
+  <script>
+    function formatRp(num) {
+      return 'Rp ' + Math.round(num).toLocaleString('id-ID');
+    }
+
+    function switchOpsTab(panelId, btn) {
+      document.querySelectorAll('.ops-panel').forEach(function (p) { p.hidden = true; });
+      document.getElementById(panelId).hidden = false;
+
+      document.querySelectorAll('.ops-tab').forEach(function (b) {
+        b.classList.remove('bg-charcoal', 'text-on-charcoal', 'border-charcoal');
+        b.classList.add('bg-surface', 'text-on-surface', 'border-outline');
+        b.setAttribute('aria-selected', 'false');
+      });
+      btn.classList.remove('bg-surface', 'text-on-surface', 'border-outline');
+      btn.classList.add('bg-charcoal', 'text-on-charcoal', 'border-charcoal');
+      btn.setAttribute('aria-selected', 'true');
+    }
+
+    function approveReg(badgeId, btn) {
+      var badge = document.getElementById(badgeId);
+      badge.textContent = 'AKTIF';
+      badge.className = 'inline-flex items-center px-gutter-sm py-gutter-xs bg-success-container text-on-success-container rounded-sm font-label text-label-sm uppercase';
+      btn.textContent = 'Terverifikasi';
+      btn.disabled = true;
+      btn.classList.add('opacity-40', 'pointer-events-none');
+    }
+
+    function submitSavingTrx(e) {
+      e.preventDefault();
+      document.getElementById('savingTrxSuccess').hidden = false;
+    }
+
+    function saveAdminParams(e) {
+      e.preventDefault();
+      document.getElementById('paramSuccessMsg').hidden = false;
+    }
+
+    function approveLoan(badgeId, newStatus) {
+      var badge = document.getElementById(badgeId);
+      badge.textContent = newStatus;
+      if (newStatus === 'DISETUJUI ADMIN') {
+        badge.className = 'inline-flex items-center px-gutter-sm py-gutter-xs bg-success-container text-on-success-container rounded-sm font-label text-label-sm uppercase';
+      } else if (newStatus === 'PERLU REVISI') {
+        badge.className = 'inline-flex items-center px-gutter-sm py-gutter-xs bg-error-container text-on-error-container rounded-sm font-label text-label-sm uppercase';
+      } else {
+        badge.className = 'inline-flex items-center px-gutter-sm py-gutter-xs bg-warning-container text-on-warning-container rounded-sm font-label text-label-sm uppercase';
+      }
+    }
+
+    function recalcShu() {
+      var totalShu = parseFloat(document.getElementById('totalShuInput').value || '0');
+      var pcts = document.querySelectorAll('.shu-pct');
+      var sum = 0;
+      pcts.forEach(function (el) { sum += parseFloat(el.value || '0'); });
+
+      var totalEl = document.getElementById('shuTotalPct');
+      if (sum === 100) {
+        totalEl.textContent = '100% (VALID)';
+        totalEl.className = 'font-headline text-title-md text-on-success-container tabular-nums';
+      } else {
+        totalEl.textContent = sum + '% (HARUS 100%)';
+        totalEl.className = 'font-headline text-title-md text-on-error-container tabular-nums';
+      }
+
+      var modalPct = parseFloat(document.getElementById('shuModal').value || '0');
+      var usahaPct = parseFloat(document.getElementById('shuUsaha').value || '0');
+      document.getElementById('shuModalNominal').textContent = formatRp(totalShu * (modalPct / 100));
+      document.getElementById('shuUsahaNominal').textContent = formatRp(totalShu * (usahaPct / 100));
+    }
+
+    function submitShu(e) {
+      e.preventDefault();
+      document.getElementById('shuSuccessMsg').hidden = false;
+    }
+
+    var financeSnapshots = {
+      'Desember 2026': { simpanan: 'Rp 418.500.000', piutang: 'Rp 164.250.000', omzet: 'Rp 34.820.000', kas: 'Rp 289.070.000' },
+      'November 2026': { simpanan: 'Rp 401.600.000', piutang: 'Rp 158.900.000', omzet: 'Rp 29.450.000', kas: 'Rp 272.150.000' },
+      'Oktober 2026':  { simpanan: 'Rp 389.200.000', piutang: 'Rp 151.400.000', omzet: 'Rp 26.180.000', kas: 'Rp 263.980.000' }
+    };
+
+    function filterFinanceMonth() {
+      var month = document.getElementById('financeMonthFilter').value;
+      var data = financeSnapshots[month] || financeSnapshots['Desember 2026'];
+      document.getElementById('finSimpanan').textContent = data.simpanan;
+      document.getElementById('finPiutang').textContent = data.piutang;
+      document.getElementById('finOmzet').textContent = data.omzet;
+      document.getElementById('finKas').textContent = data.kas;
+      document.getElementById('ledgerPeriodTitle').textContent = 'Mutasi Arus Kas — ' + month;
+    }
+
+    function openExportModal() {
+      var month = document.getElementById('financeMonthFilter').value;
+      var data = financeSnapshots[month] || financeSnapshots['Desember 2026'];
+      document.getElementById('exportMonthLabel').textContent = month;
+      document.getElementById('exportPeriodBadge').textContent = month.toUpperCase();
+      document.getElementById('expSimpanan').textContent = data.simpanan;
+      document.getElementById('expPiutang').textContent = data.piutang;
+      document.getElementById('expOmzet').textContent = data.omzet;
+      document.getElementById('expKas').textContent = data.kas;
+      document.getElementById('exportSuccessMsg').hidden = true;
+      document.getElementById('modalLaporanBulanan').showModal();
+    }
+
+    function submitExportReport() {
+      document.getElementById('exportSuccessMsg').hidden = false;
+    }
+
+    recalcShu();
+  </script>
+
+
+</body></html>

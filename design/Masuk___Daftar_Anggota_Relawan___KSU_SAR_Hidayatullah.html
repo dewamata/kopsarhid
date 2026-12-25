@@ -1,0 +1,502 @@
+<!DOCTYPE html><html lang="id" class="scroll-smooth"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Masuk &amp; Daftar Anggota Relawan — KSU SAR Hidayatullah</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="77a0d5d8cbb7d29a===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#C2410C',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#FFDBCE',
+        'on-primary-container': '#370E00',
+        'accent': '#EA580C',
+        'on-accent': '#212121',
+        'charcoal': '#1A1C1F',
+        'on-charcoal': '#FFFFFF',
+        'charcoal-muted': '#2F3034',
+        'paper': '#F0F0F4',
+        'on-paper': '#1A1C1F',
+        'surface': '#FFFFFF',
+        'on-surface': '#1A1C1F',
+        'surface-variant': '#E2E2E6',
+        'on-surface-variant': '#45474A',
+        'outline': '#C6C6CA',
+        'outline-variant': '#E2E2E6',
+        'success': '#15803D',
+        'on-success': '#FFFFFF',
+        'success-container': '#DCFCE7',
+        'on-success-container': '#14532D',
+        'warning': '#B45309',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FEF3C7',
+        'on-warning-container': '#78350F',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFDAD6',
+        'on-error-container': '#410002',
+      },
+      borderRadius: {
+        'none': '0px',
+        'sm': '2px',
+        'DEFAULT': '2px',
+        'md': '4px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '56px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Chakra Petch"', 'sans-serif'],
+        'headline': ['"Chakra Petch"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"IBM Plex Mono"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['48px', { lineHeight: '54px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['32px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '30px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '21px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.25px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.5px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.5px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block; width: 1em; height: 1em; line-height: 1 !important;
+      box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-paper text-on-paper font-body antialiased">
+  <div class="min-h-screen flex flex-col">
+
+    <!-- Auth Header (Focused navigation back to public portal) -->
+    <header class="sticky top-0 z-40 bg-charcoal text-on-charcoal border-b border-charcoal-muted">
+      <div class="max-w-[1280px] mx-auto px-gutter-lg h-16 flex items-center justify-between gap-gutter-md">
+        <a href="../beranda-publik/BerandaPublik.html" class="flex items-center gap-gutter-sm shrink-0">
+          <span class="inline-flex items-center justify-center w-9 h-9 bg-primary text-on-primary rounded-sm font-headline text-title-md">SH</span>
+          <div class="flex flex-col">
+            <span class="font-headline text-title-md text-on-charcoal leading-none" data-design-text-token="title-md">SAR HIDAYATULLAH</span>
+            <span class="font-label text-label-sm text-outline uppercase leading-none mt-gutter-xs" data-design-text-token="label-sm">KSU &amp; PORTAL PUBLIK</span>
+          </div>
+        </a>
+
+        <a href="../beranda-publik/BerandaPublik.html" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="inline-flex items-center gap-gutter-xs shrink-0 bg-charcoal-muted text-on-charcoal border border-outline/40 px-gutter-md py-gutter-xs min-h-10 rounded-sm font-body text-label-lg hover:border-on-charcoal transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_back</span>
+          <span data-design-text-token="label-lg"><span class="hidden sm:inline">Kembali ke </span>Beranda</span>
+        </a>
+      </div>
+    </header>
+
+    <main class="flex-1">
+
+      <!-- Band 1: Auth Portal Header (Charcoal Polarity) -->
+      <section class="bg-charcoal text-on-charcoal border-b border-charcoal-muted">
+        <div class="max-w-[1280px] mx-auto px-gutter-lg py-gutter-xl">
+          <div class="flex flex-col gap-gutter-xs max-w-2xl">
+            <span class="font-label text-label-md text-primary-container uppercase" data-design-text-token="label-md">AUTENTIKASI &amp; PENDAFTARAN MANDIRI</span>
+            <h1 class="font-headline text-headline-lg text-on-charcoal text-balance" data-design-text-token="headline-lg">Masuk &amp; Daftar Anggota Relawan</h1>
+            <p class="font-body text-body-md text-outline text-pretty">
+              Masuk menggunakan Email atau No. ID Anggota untuk diarahkan otomatis ke dashboard peran Anda, atau ajukan pendaftaran relawan baru KSU SAR Hidayatullah.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Band 2: Auth Switcher & Forms (Paper Polarity) -->
+      <section class="bg-paper text-on-paper py-section">
+        <div class="max-w-[1280px] mx-auto px-gutter-lg">
+
+          <!-- Mode Switcher Tabs -->
+          <div class="flex flex-wrap items-center gap-gutter-xs mb-gutter-lg" role="tablist" aria-label="Mode Autentikasi">
+            <button type="button" id="btnTabLogin" role="tab" aria-selected="true" onclick="switchAuthTab(&#39;panelLogin&#39;, this)" class="auth-tab inline-flex items-center gap-gutter-xs bg-charcoal text-on-charcoal border border-charcoal px-gutter-lg py-gutter-sm min-h-10 rounded-sm font-label text-label-sm uppercase">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">login</span>
+              <span data-design-text-token="label-sm">Masuk Akun</span>
+            </button>
+            <button type="button" id="btnTabRegister" role="tab" aria-selected="false" onclick="switchAuthTab(&#39;panelRegister&#39;, this)" class="auth-tab inline-flex items-center gap-gutter-xs bg-surface text-on-surface border border-outline px-gutter-lg py-gutter-sm min-h-10 rounded-sm font-label text-label-sm uppercase hover:border-charcoal">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">person_add</span>
+              <span data-design-text-token="label-sm">Daftar Anggota Relawan</span>
+            </button>
+          </div>
+
+          <!-- Panel 1: Login -->
+          <div id="panelLogin" class="auth-panel grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-start">
+
+            <!-- Login Form Card -->
+            <div class="lg:col-span-7 bg-surface border border-outline rounded-sm p-gutter-lg">
+              <div class="pb-gutter-md border-b border-outline-variant mb-gutter-lg">
+                <span class="font-label text-label-sm text-primary uppercase block" data-design-text-token="label-sm">AKSES PORTAL TERPADU</span>
+                <h2 class="font-headline text-headline-md text-on-surface mt-gutter-xs" data-design-text-token="headline-md">Masuk ke Sistem KSU</h2>
+              </div>
+
+              <form id="formLogin" onsubmit="handleLoginSubmit(event)" class="flex flex-col gap-gutter-md">
+                <div>
+                  <label for="loginIdentifier" class="block font-label text-label-sm text-on-surface-variant uppercase mb-gutter-xs">Email atau No. ID Anggota</label>
+                  <input id="loginIdentifier" type="text" required value="KSU-SAR-0142" placeholder="Contoh: KSU-SAR-0142 atau nama@sarhidayatullah.com" class="w-full border border-outline rounded-sm px-gutter-md py-gutter-sm font-body text-body-md bg-surface text-on-surface focus:border-primary focus:ring-0">
+                </div>
+
+                <div>
+                  <div class="flex items-center justify-between mb-gutter-xs">
+                    <label for="loginPassword" class="block font-label text-label-sm text-on-surface-variant uppercase">Kata Sandi</label>
+                    <button type="button" onclick="toggleForgotNote()" class="font-body text-body-md text-primary hover:underline">Lupa kata sandi?</button>
+                  </div>
+                  <div class="relative flex items-center">
+                    <input id="loginPassword" type="password" required value="SarHidayatullah2026" class="w-full border border-outline rounded-sm px-gutter-md py-gutter-sm pr-12 font-body text-body-md bg-surface text-on-surface focus:border-primary focus:ring-0">
+                    <button type="button" onclick="togglePasswordVisibility(&#39;loginPassword&#39;, &#39;loginEyeIcon&#39;)" aria-label="Tampilkan atau sembunyikan kata sandi" class="absolute right-2 inline-flex items-center justify-center w-9 h-9 text-on-surface-variant hover:text-on-surface">
+                      <span id="loginEyeIcon" class="material-symbols-outlined text-[20px]" aria-hidden="true">visibility</span>
+                    </button>
+                  </div>
+                </div>
+
+                <div id="forgotNote" hidden class="bg-paper border border-outline p-gutter-md rounded-sm font-body text-body-md text-on-paper">
+                  Untuk reset kata sandi akun relawan, hubungi Sekretariat Pusat via WhatsApp <span class="font-label tabular-nums">08-123-50-111-87</span> dengan menyertakan No. ID Anggota.
+                </div>
+
+                <label class="inline-flex items-center gap-gutter-sm cursor-pointer">
+                  <input type="checkbox" checked class="rounded-sm border-outline text-primary focus:ring-0">
+                  <span class="font-body text-body-md text-on-surface-variant">Pertahankan sesi masuk di perangkat ini</span>
+                </label>
+
+                <!-- Quick Role Demo Presets (PRD Role-Based Redirect) -->
+                <div class="bg-paper border border-outline-variant p-gutter-md rounded-sm flex flex-col gap-gutter-sm">
+                  <span class="font-label text-label-sm text-on-surface-variant uppercase" data-design-text-token="label-sm">UJI PENGALIHAN PERAN OTOMATIS (DEMO)</span>
+                  <div class="flex flex-wrap gap-gutter-xs">
+                    <button type="button" onclick="fillRole(&#39;KSU-SAR-0142&#39;, &#39;Anggota Relawan&#39;)" class="bg-surface border border-outline px-gutter-sm py-gutter-xs min-h-10 rounded-sm font-label text-label-sm text-on-surface hover:border-primary">
+                      Anggota (KSU-SAR-0142)
+                    </button>
+                    <button type="button" onclick="fillRole(&#39;PGR-SAR-0018&#39;, &#39;Pengurus Koperasi&#39;)" class="bg-surface border border-outline px-gutter-sm py-gutter-xs min-h-10 rounded-sm font-label text-label-sm text-on-surface hover:border-primary">
+                      Pengurus (PGR-SAR-0018)
+                    </button>
+                    <button type="button" onclick="fillRole(&#39;ADM-PUSAT-01&#39;, &#39;Super Admin&#39;)" class="bg-surface border border-outline px-gutter-sm py-gutter-xs min-h-10 rounded-sm font-label text-label-sm text-on-surface hover:border-primary">
+                      Admin (ADM-PUSAT-01)
+                    </button>
+                  </div>
+                </div>
+
+                <!-- Redirect Result Feedback -->
+                <div id="loginResult" hidden class="bg-success-container text-on-success-container p-gutter-md rounded-sm flex flex-col gap-gutter-sm">
+                  <div class="flex items-center gap-gutter-xs">
+                    <span class="material-symbols-outlined text-[20px]" aria-hidden="true">check_circle</span>
+                    <span id="loginResultTitle" class="font-body text-title-md">Autentikasi Berhasil</span>
+                  </div>
+                  <p id="loginResultDesc" class="font-body text-body-md"></p>
+                  <div>
+                    <a id="loginRedirectLink" href="../dashboard-anggota/DashboardAnggota.html" class="inline-flex items-center gap-gutter-xs bg-charcoal text-on-charcoal px-gutter-md py-gutter-xs min-h-10 rounded-sm font-body text-label-lg">
+                      <span id="loginRedirectText">Buka Dashboard Sekarang</span>
+                    </a>
+                  </div>
+                </div>
+
+                <button type="submit" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="w-full bg-primary text-on-primary px-gutter-lg py-gutter-sm min-h-[44px] rounded-sm font-body text-label-lg hover:bg-charcoal hover:text-on-charcoal transition-colors duration-state-change">
+                  Masuk ke Dashboard
+                </button>
+              </form>
+            </div>
+
+            <!-- RBAC Info Side Panel -->
+            <aside class="lg:col-span-5 bg-charcoal text-on-charcoal border border-charcoal-muted rounded-sm p-gutter-lg flex flex-col gap-gutter-lg">
+              <div>
+                <span class="font-label text-label-sm text-primary-container uppercase block" data-design-text-token="label-sm">ARSITEKTUR PERAN (RBAC)</span>
+                <h2 class="font-headline text-headline-md text-on-charcoal mt-gutter-xs" data-design-text-token="headline-md">Pengalihan Dashboard Otomatis</h2>
+                <p class="font-body text-body-md text-outline mt-gutter-xs text-pretty">
+                  Sistem mendeteksi peran akun setelah masuk dan mengarahkan langsung ke ruang kerja yang sesuai.
+                </p>
+              </div>
+
+              <div class="flex flex-col gap-gutter-md border-t border-charcoal-muted pt-gutter-md">
+                <div class="border-l border-primary pl-gutter-md">
+                  <span class="font-label text-label-sm text-primary-container uppercase block">ANGGOTA RELAWAN</span>
+                  <p class="font-body text-body-md text-on-charcoal mt-gutter-xs">Akses Buku Tabungan digital, pengajuan pinjaman + proposal, estimasi SHU pribadi, dan diskon khusus anggota di Toko SAR.</p>
+                </div>
+                <div class="border-l border-charcoal-muted pl-gutter-md">
+                  <span class="font-label text-label-sm text-outline uppercase block">PENGURUS KOPERASI</span>
+                  <p class="font-body text-body-md text-on-charcoal mt-gutter-xs">Validasi pendaftar baru, kelola pesanan toko &amp; stok barang, catat setoran/penarikan tabungan, serta verifikasi awal pinjaman.</p>
+                </div>
+                <div class="border-l border-charcoal-muted pl-gutter-md">
+                  <span class="font-label text-label-sm text-outline uppercase block">ADMIN (SUPER ADMIN)</span>
+                  <p class="font-body text-body-md text-on-charcoal mt-gutter-xs">Persetujuan akhir pinjaman, pengaturan parameter bunga/tenor, konfigurasi rumus SHU otomatis, dan manajemen akun.</p>
+                </div>
+              </div>
+
+              <div class="border-t border-charcoal-muted pt-gutter-md flex items-center justify-between">
+                <span class="font-label text-label-sm text-outline uppercase">BANTUAN SEKRETARIAT</span>
+                <span class="font-label text-label-sm text-on-charcoal tabular-nums">08-123-50-111-87</span>
+              </div>
+            </aside>
+
+          </div>
+
+          <!-- Panel 2: Registrasi Anggota Relawan -->
+          <div id="panelRegister" hidden class="auth-panel grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-start">
+
+            <div class="lg:col-span-8 bg-surface border border-outline rounded-sm p-gutter-lg">
+              <div class="pb-gutter-md border-b border-outline-variant mb-gutter-lg">
+                <span class="font-label text-label-sm text-primary uppercase block" data-design-text-token="label-sm">FORMULIR PENDAFTARAN MANDIRI</span>
+                <h2 class="font-headline text-headline-md text-on-surface mt-gutter-xs" data-design-text-token="headline-md">Registrasi Anggota Relawan KSU</h2>
+              </div>
+
+              <form id="formRegister" onsubmit="handleRegisterSubmit(event)" class="flex flex-col gap-gutter-lg">
+
+                <!-- Group 1: Data Diri -->
+                <div class="flex flex-col gap-gutter-md">
+                  <h3 class="font-label text-label-md text-on-surface uppercase border-b border-outline-variant pb-gutter-xs">1. Data Diri Sesuai Identitas</h3>
+                  <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter-md">
+                    <div>
+                      <label for="regNama" class="block font-label text-label-sm text-on-surface-variant uppercase mb-gutter-xs">Nama Lengkap</label>
+                      <input id="regNama" type="text" required placeholder="Nama lengkap sesuai KTP" class="w-full border border-outline rounded-sm px-gutter-md py-gutter-sm font-body text-body-md bg-surface">
+                    </div>
+                    <div>
+                      <label for="regNik" class="block font-label text-label-sm text-on-surface-variant uppercase mb-gutter-xs">NIK (16 Digit)</label>
+                      <input id="regNik" type="text" required minlength="16" maxlength="16" placeholder="3276011405960004" class="w-full border border-outline rounded-sm px-gutter-md py-gutter-sm font-label text-body-md tabular-nums bg-surface">
+                    </div>
+                    <div>
+                      <label for="regTempatLahir" class="block font-label text-label-sm text-on-surface-variant uppercase mb-gutter-xs">Tempat Lahir</label>
+                      <input id="regTempatLahir" type="text" required placeholder="Kota/Kabupaten kelahiran" class="w-full border border-outline rounded-sm px-gutter-md py-gutter-sm font-body text-body-md bg-surface">
+                    </div>
+                    <div>
+                      <label for="regTanggalLahir" class="block font-label text-label-sm text-on-surface-variant uppercase mb-gutter-xs">Tanggal Lahir</label>
+                      <input id="regTanggalLahir" type="date" required class="w-full border border-outline rounded-sm px-gutter-md py-gutter-sm font-label text-body-md tabular-nums bg-surface">
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Group 2: Kontak & Wilayah SAR -->
+                <div class="flex flex-col gap-gutter-md">
+                  <h3 class="font-label text-label-md text-on-surface uppercase border-b border-outline-variant pb-gutter-xs">2. Kontak &amp; Cabang Wilayah SAR</h3>
+                  <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter-md">
+                    <div>
+                      <label for="regHp" class="block font-label text-label-sm text-on-surface-variant uppercase mb-gutter-xs">No. HP / WhatsApp</label>
+                      <input id="regHp" type="tel" required placeholder="0812-xxxx-xxxx" class="w-full border border-outline rounded-sm px-gutter-md py-gutter-sm font-label text-body-md tabular-nums bg-surface">
+                    </div>
+                    <div>
+                      <label for="regEmail" class="block font-label text-label-sm text-on-surface-variant uppercase mb-gutter-xs">Email Aktif</label>
+                      <input id="regEmail" type="email" required placeholder="relawan@sarhidayatullah.com" class="w-full border border-outline rounded-sm px-gutter-md py-gutter-sm font-body text-body-md bg-surface">
+                    </div>
+                    <div class="md:col-span-2">
+                      <label for="regWilayah" class="block font-label text-label-sm text-on-surface-variant uppercase mb-gutter-xs">Cabang / Wilayah SAR</label>
+                      <select id="regWilayah" required class="w-full border border-outline rounded-sm px-gutter-md py-gutter-sm font-body text-body-md bg-surface">
+                        <option value>Pilih cabang atau wilayah penugasan...</option>
+                        <option value="DKI Jakarta &amp; Depok">DKI Jakarta &amp; Depok (Pusat)</option>
+                        <option value="Jawa Barat">Jawa Barat</option>
+                        <option value="Jawa Tengah">Jawa Tengah</option>
+                        <option value="Jawa Timur">Jawa Timur</option>
+                        <option value="Nusa Tenggara Timur">Nusa Tenggara Timur</option>
+                        <option value="Papua Barat">Papua Barat</option>
+                        <option value="Sulawesi Selatan">Sulawesi Selatan</option>
+                      </select>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Group 3: Upload KTP / KTA Relawan & Password -->
+                <div class="flex flex-col gap-gutter-md">
+                  <h3 class="font-label text-label-md text-on-surface uppercase border-b border-outline-variant pb-gutter-xs">3. Dokumen Verifikasi &amp; Keamanan</h3>
+                  <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter-md">
+                    <div>
+                      <label for="regKtp" class="block font-label text-label-sm text-on-surface-variant uppercase mb-gutter-xs">Upload Foto KTP / KTA Relawan</label>
+                      <label for="regKtp" class="flex items-center justify-between gap-gutter-sm border border-outline rounded-sm px-gutter-md py-gutter-sm bg-paper cursor-pointer hover:border-primary">
+                        <span id="regKtpLabel" class="font-body text-body-md text-on-surface-variant truncate">Pilih file JPG / PNG / PDF...</span>
+                        <span class="material-symbols-outlined text-[20px] text-primary shrink-0" aria-hidden="true">upload_file</span>
+                      </label>
+                      <input id="regKtp" type="file" accept=".jpg,.jpeg,.png,.pdf" onchange="updateKtpFileName(this)" class="sr-only">
+                    </div>
+                    <div>
+                      <label for="regPassword" class="block font-label text-label-sm text-on-surface-variant uppercase mb-gutter-xs">Buat Kata Sandi Akun</label>
+                      <div class="relative flex items-center">
+                        <input id="regPassword" type="password" required minlength="8" placeholder="Minimal 8 karakter" class="w-full border border-outline rounded-sm px-gutter-md py-gutter-sm pr-12 font-body text-body-md bg-surface">
+                        <button type="button" onclick="togglePasswordVisibility(&#39;regPassword&#39;, &#39;regEyeIcon&#39;)" aria-label="Tampilkan atau sembunyikan kata sandi" class="absolute right-2 inline-flex items-center justify-center w-9 h-9 text-on-surface-variant hover:text-on-surface">
+                          <span id="regEyeIcon" class="material-symbols-outlined text-[20px]" aria-hidden="true">visibility</span>
+                        </button>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Pending Status Notice -->
+                <div class="bg-warning-container text-on-warning-container p-gutter-md rounded-sm flex items-start gap-gutter-sm">
+                  <span class="material-symbols-outlined text-[20px] shrink-0 mt-0.5" aria-hidden="true">pending_actions</span>
+                  <p class="font-body text-body-md">
+                    Status awal pendaftaran adalah <strong>PENDING</strong>. Pengurus Koperasi atau Admin akan memverifikasi kelengkapan KTP/Kartu Tanda Relawan sebelum nomor ID Anggota dan Buku Tabungan diaktifkan.
+                  </p>
+                </div>
+
+                <!-- Registration Success State -->
+                <div id="registerResult" hidden class="bg-success-container text-on-success-container p-gutter-md rounded-sm flex flex-col gap-gutter-xs">
+                  <div class="flex items-center justify-between gap-gutter-sm">
+                    <span class="font-body text-title-md">Pendaftaran Berhasil Dikirim</span>
+                    <span class="inline-flex items-center px-gutter-sm py-gutter-xs bg-warning-container text-on-warning-container rounded-sm font-label text-label-sm uppercase">PENDING VERIFIKASI</span>
+                  </div>
+                  <p id="registerResultDesc" class="font-body text-body-md"></p>
+                </div>
+
+                <button type="submit" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="w-full bg-primary text-on-primary px-gutter-lg py-gutter-sm min-h-[44px] rounded-sm font-body text-label-lg hover:bg-charcoal hover:text-on-charcoal transition-colors duration-state-change">
+                  Kirim Pendaftaran Anggota Relawan
+                </button>
+              </form>
+            </div>
+
+            <!-- Registration Steps Sidebar -->
+            <aside class="lg:col-span-4 bg-surface border border-outline rounded-sm p-gutter-lg flex flex-col gap-gutter-md">
+              <span class="font-label text-label-sm text-primary uppercase block">ALUR VERIFIKASI ANGGOTA</span>
+              <h3 class="font-headline text-title-lg text-on-surface">3 Langkah Aktivasi Akun</h3>
+              <ol class="flex flex-col gap-gutter-md border-t border-outline-variant pt-gutter-md">
+                <li class="flex flex-col gap-gutter-xs">
+                  <span class="font-label text-label-sm text-on-surface-variant uppercase">TAHAP 1 · PENDAFTARAN MANDIRI</span>
+                  <p class="font-body text-body-md text-on-surface">Lengkapi data diri, cabang wilayah, dan unggah foto KTP/KTA Relawan. Akun tercatat berstatus Pending.</p>
+                </li>
+                <li class="flex flex-col gap-gutter-xs">
+                  <span class="font-label text-label-sm text-on-surface-variant uppercase">TAHAP 2 · VALIDASI PENGURUS</span>
+                  <p class="font-body text-body-md text-on-surface">Pengurus memeriksa keabsahan berkas pada Panel Pengurus &amp; menerbitkan No. ID Anggota KSU.</p>
+                </li>
+                <li class="flex flex-col gap-gutter-xs">
+                  <span class="font-label text-label-sm text-on-surface-variant uppercase">TAHAP 3 · AKSES PENUH KSU</span>
+                  <p class="font-body text-body-md text-on-surface">Anggota dapat masuk ke Dashboard Anggota, mengakses Buku Tabungan, mengajukan pinjaman, dan belanja harga khusus anggota.</p>
+                </li>
+              </ol>
+            </aside>
+
+          </div>
+
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Footer (Shell parity) -->
+    <footer class="bg-charcoal text-on-charcoal border-t border-charcoal-muted">
+      <div class="max-w-[1280px] mx-auto px-gutter-lg py-gutter-lg flex flex-col sm:flex-row items-center justify-between gap-gutter-md">
+        <span class="font-body text-body-md text-outline">Copyright © 2026 SAR Hidayatullah Pusat &amp; Koperasi Serba Usaha (KSU).</span>
+        <span class="font-label text-label-sm text-outline uppercase tabular-nums">SK POTENSI BASARNAS: B/868/BNP.02.01/II/BSN-2022</span>
+      </div>
+    </footer>
+
+  </div>
+
+  <script>
+    function switchAuthTab(panelId, btn) {
+      document.querySelectorAll('.auth-panel').forEach(function (p) { p.hidden = true; });
+      document.getElementById(panelId).hidden = false;
+
+      document.querySelectorAll('.auth-tab').forEach(function (b) {
+        b.classList.remove('bg-charcoal', 'text-on-charcoal', 'border-charcoal');
+        b.classList.add('bg-surface', 'text-on-surface', 'border-outline');
+        b.setAttribute('aria-selected', 'false');
+      });
+
+      btn.classList.remove('bg-surface', 'text-on-surface', 'border-outline');
+      btn.classList.add('bg-charcoal', 'text-on-charcoal', 'border-charcoal');
+      btn.setAttribute('aria-selected', 'true');
+    }
+
+    function togglePasswordVisibility(inputId, iconId) {
+      var input = document.getElementById(inputId);
+      var icon = document.getElementById(iconId);
+      if (input.type === 'password') {
+        input.type = 'text';
+        icon.textContent = 'visibility_off';
+      } else {
+        input.type = 'password';
+        icon.textContent = 'visibility';
+      }
+    }
+
+    function toggleForgotNote() {
+      var el = document.getElementById('forgotNote');
+      el.hidden = !el.hidden;
+    }
+
+    function fillRole(identifier) {
+      document.getElementById('loginIdentifier').value = identifier;
+      handleLoginSubmit(new Event('submit'));
+    }
+
+    function handleLoginSubmit(e) {
+      e.preventDefault();
+      var idVal = document.getElementById('loginIdentifier').value.trim().toUpperCase();
+      var resultBox = document.getElementById('loginResult');
+      var titleEl = document.getElementById('loginResultTitle');
+      var descEl = document.getElementById('loginResultDesc');
+      var linkEl = document.getElementById('loginRedirectLink');
+      var linkText = document.getElementById('loginRedirectText');
+
+      if (idVal.indexOf('ADM') !== -1 || idVal.indexOf('ADMIN') !== -1) {
+        titleEl.textContent = 'Terautentikasi sebagai Super Admin';
+        descEl.textContent = 'Akun terdeteksi memiliki hak akses penuh Super Admin. Mengarahkan ke Panel Pengurus & Admin.';
+        linkEl.href = '../panel-admin/PanelAdmin.html';
+        linkText.textContent = 'Lanjut ke Panel Super Admin';
+      } else if (idVal.indexOf('PGR') !== -1 || idVal.indexOf('PENGURUS') !== -1) {
+        titleEl.textContent = 'Terautentikasi sebagai Pengurus Koperasi';
+        descEl.textContent = 'Akun terdeteksi sebagai Pengurus Koperasi. Mengarahkan ke Panel Operasional Pengurus.';
+        linkEl.href = '../panel-admin/PanelAdmin.html';
+        linkText.textContent = 'Lanjut ke Panel Pengurus';
+      } else {
+        titleEl.textContent = 'Terautentikasi sebagai Anggota Relawan';
+        descEl.textContent = 'Selamat datang, Ahmad Fauzan. Mengarahkan ke Dashboard Anggota & Buku Tabungan Digital.';
+        linkEl.href = '../dashboard-anggota/DashboardAnggota.html';
+        linkText.textContent = 'Lanjut ke Dashboard Anggota';
+      }
+
+      resultBox.hidden = false;
+    }
+
+    function updateKtpFileName(input) {
+      var label = document.getElementById('regKtpLabel');
+      if (input.files && input.files.length > 0) {
+        label.textContent = input.files[0].name;
+      }
+    }
+
+    function handleRegisterSubmit(e) {
+      e.preventDefault();
+      var nama = document.getElementById('regNama').value.trim() || 'Calon Relawan';
+      var wilayah = document.getElementById('regWilayah').value || 'Pusat';
+      var box = document.getElementById('registerResult');
+      var desc = document.getElementById('registerResultDesc');
+      desc.textContent = 'Berkas atas nama ' + nama + ' (' + wilayah + ') tercatat dengan nomor registrasi REG-2026-0891 dan menunggu verifikasi Pengurus Koperasi.';
+      box.hidden = false;
+    }
+  </script>
+
+
+</body></html>

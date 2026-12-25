@@ -1,0 +1,542 @@
+<!DOCTYPE html><html lang="id" class="scroll-smooth"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Toko Perlengkapan SAR &amp; Keranjang — KSU SAR Hidayatullah</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="77a0d5d8cbb7d29a===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#C2410C',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#FFDBCE',
+        'on-primary-container': '#370E00',
+        'accent': '#EA580C',
+        'on-accent': '#212121',
+        'charcoal': '#1A1C1F',
+        'on-charcoal': '#FFFFFF',
+        'charcoal-muted': '#2F3034',
+        'paper': '#F0F0F4',
+        'on-paper': '#1A1C1F',
+        'surface': '#FFFFFF',
+        'on-surface': '#1A1C1F',
+        'surface-variant': '#E2E2E6',
+        'on-surface-variant': '#45474A',
+        'outline': '#C6C6CA',
+        'outline-variant': '#E2E2E6',
+        'success': '#15803D',
+        'on-success': '#FFFFFF',
+        'success-container': '#DCFCE7',
+        'on-success-container': '#14532D',
+        'warning': '#B45309',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FEF3C7',
+        'on-warning-container': '#78350F',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFDAD6',
+        'on-error-container': '#410002',
+      },
+      borderRadius: {
+        'none': '0px',
+        'sm': '2px',
+        'DEFAULT': '2px',
+        'md': '4px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '56px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Chakra Petch"', 'sans-serif'],
+        'headline': ['"Chakra Petch"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"IBM Plex Mono"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['48px', { lineHeight: '54px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['32px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '30px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '21px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.25px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.5px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.5px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block; width: 1em; height: 1em; line-height: 1 !important;
+      box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="min-h-screen flex flex-col">
+
+    <!-- Top Navigation Bar (Shell parity with BerandaPublik) -->
+    <header class="sticky top-0 z-40 bg-charcoal text-on-charcoal border-b border-charcoal-muted">
+      <div class="max-w-[1280px] mx-auto px-gutter-lg h-16 flex items-center justify-between gap-gutter-md">
+        <a href="../beranda-publik/BerandaPublik.html" class="flex items-center gap-gutter-sm shrink-0">
+          <span class="inline-flex items-center justify-center w-9 h-9 bg-primary text-on-primary rounded-sm font-headline text-title-md">SH</span>
+          <div class="flex flex-col">
+            <span class="font-headline text-title-md text-on-charcoal leading-none" data-design-text-token="title-md">SAR HIDAYATULLAH</span>
+            <span class="font-label text-label-sm text-outline uppercase leading-none mt-gutter-xs" data-design-text-token="label-sm">KSU &amp; PORTAL PUBLIK</span>
+          </div>
+        </a>
+
+        <nav aria-label="Navigasi Utama" class="hidden lg:flex items-center gap-gutter-lg">
+          <a href="../beranda-publik/BerandaPublik.html#beranda" class="font-body text-label-lg text-outline hover:text-on-charcoal transition-colors duration-state-change">Beranda</a>
+          <a href="../beranda-publik/BerandaPublik.html#donasi" class="font-body text-label-lg text-outline hover:text-on-charcoal transition-colors duration-state-change">Program Donasi</a>
+          <a href="../beranda-publik/BerandaPublik.html#realisasi" class="font-body text-label-lg text-outline hover:text-on-charcoal transition-colors duration-state-change">Laporan Realisasi</a>
+          <a href="../beranda-publik/BerandaPublik.html#berita-agenda" class="font-body text-label-lg text-outline hover:text-on-charcoal transition-colors duration-state-change">Berita &amp; Agenda</a>
+          <a href="#katalog" class="font-body text-label-lg text-on-charcoal border-b-2 border-accent pb-gutter-xs">Toko SAR</a>
+        </nav>
+
+        <div class="hidden md:flex items-center gap-gutter-sm shrink-0">
+          <button type="button" onclick="toggleMemberMode(true)" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="inline-flex items-center justify-center bg-charcoal text-on-charcoal border border-outline px-gutter-md py-gutter-xs min-h-10 rounded-sm font-body text-label-lg transition-colors duration-state-change hover:bg-charcoal-muted">
+            <span data-design-text-token="label-lg">Masuk Anggota</span>
+          </button>
+          <a href="#keranjang-panel" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center gap-gutter-xs bg-primary text-on-primary px-gutter-md py-gutter-xs min-h-10 rounded-sm font-body text-label-lg transition-colors duration-state-change hover:bg-accent">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">shopping_cart</span>
+            <span data-design-text-token="label-lg">Keranjang (<span id="headerCartCount" class="tabular-nums">2</span>)</span>
+          </a>
+        </div>
+
+        <button type="button" onclick="document.getElementById(&#39;modalDrawer&#39;).showModal()" aria-label="Buka menu navigasi" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" class="lg:hidden inline-flex items-center justify-center w-10 h-10 bg-charcoal text-on-charcoal border border-charcoal-muted rounded-sm">
+          <span class="material-symbols-outlined text-[22px]" aria-hidden="true">menu</span>
+        </button>
+      </div>
+    </header>
+
+    <main class="flex-1">
+
+      <!-- Band 1: Store Header & Member Pricing Switcher (Charcoal Polarity) -->
+      <section class="bg-charcoal text-on-charcoal border-b border-charcoal-muted">
+        <div class="max-w-[1280px] mx-auto px-gutter-lg py-gutter-xl">
+          <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-gutter-lg">
+            <div class="max-w-2xl flex flex-col gap-gutter-sm">
+              <span class="font-label text-label-md text-primary-container uppercase" data-design-text-token="label-md">UNIT USAHA KSU · PERLENGKAPAN LAPANGAN</span>
+              <h1 class="font-headline text-headline-lg text-on-charcoal" data-design-text-token="headline-lg">Toko Perlengkapan SAR &amp; Taktikal</h1>
+              <p class="font-body text-body-lg text-outline text-pretty" data-design-text-token="body-lg">
+                Belanja seragam resmi, perlengkapan rescue, dan logistik lapangan. Anggota Relawan KSU mendapat harga khusus otomatis dan nilai transaksi tercatat ke perhitungan SHU.
+              </p>
+            </div>
+
+            <!-- Interactive Price Mode Toggle -->
+            <div class="bg-charcoal-muted border border-charcoal-muted p-gutter-md rounded-sm flex flex-col gap-gutter-xs shrink-0">
+              <span class="font-label text-label-sm text-outline uppercase">MODE HARGA TAMPILAN</span>
+              <div class="flex items-center gap-gutter-xs" role="group" aria-label="Pilih mode harga">
+                <button type="button" id="btnModeGuest" onclick="toggleMemberMode(false)" class="px-gutter-md py-gutter-xs rounded-sm font-label text-label-sm uppercase border border-outline text-on-charcoal bg-charcoal hover:bg-charcoal-muted transition-colors duration-state-change">
+                  Tamu Umum
+                </button>
+                <button type="button" id="btnModeMember" onclick="toggleMemberMode(true)" class="px-gutter-md py-gutter-xs rounded-sm font-label text-label-sm uppercase border border-primary bg-primary text-on-primary transition-colors duration-state-change">
+                  Anggota Relawan (Diskon)
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Band 2: Catalog Filter + Product Grid + Cart/Checkout Panel (Paper Polarity) -->
+      <section id="katalog" class="bg-paper text-on-paper">
+        <div class="max-w-[1280px] mx-auto px-gutter-lg py-gutter-xl">
+
+          <!-- Category Filter & Search Rail -->
+          <div class="bg-surface border border-outline rounded-sm p-gutter-md mb-gutter-xl flex flex-col lg:flex-row lg:items-center justify-between gap-gutter-md">
+            <div class="flex flex-wrap items-center gap-gutter-xs" role="group" aria-label="Filter kategori produk">
+              <button type="button" onclick="filterCategory(&#39;all&#39;, this)" class="cat-btn bg-charcoal text-on-charcoal border border-charcoal px-gutter-md py-gutter-xs rounded-sm font-label text-label-sm uppercase">Semua</button>
+              <button type="button" onclick="filterCategory(&#39;Seragam PDH/PDL&#39;, this)" class="cat-btn bg-surface text-on-surface border border-outline px-gutter-md py-gutter-xs rounded-sm font-label text-label-sm uppercase hover:border-charcoal">Seragam PDH/PDL</button>
+              <button type="button" onclick="filterCategory(&#39;Pakaian/Taktikal&#39;, this)" class="cat-btn bg-surface text-on-surface border border-outline px-gutter-md py-gutter-xs rounded-sm font-label text-label-sm uppercase hover:border-charcoal">Pakaian/Taktikal</button>
+              <button type="button" onclick="filterCategory(&#39;Peralatan SAR/Rescue&#39;, this)" class="cat-btn bg-surface text-on-surface border border-outline px-gutter-md py-gutter-xs rounded-sm font-label text-label-sm uppercase hover:border-charcoal">Peralatan SAR/Rescue</button>
+              <button type="button" onclick="filterCategory(&#39;Camping/Logistik&#39;, this)" class="cat-btn bg-surface text-on-surface border border-outline px-gutter-md py-gutter-xs rounded-sm font-label text-label-sm uppercase hover:border-charcoal">Camping/Logistik</button>
+            </div>
+
+            <div class="relative w-full lg:w-72">
+              <input id="searchProduct" type="search" oninput="applyProductFilters()" placeholder="Cari seragam, helm, tenda..." aria-label="Cari produk SAR" class="w-full border border-outline rounded-sm px-gutter-md py-gutter-xs font-body text-body-md bg-paper focus:border-primary focus:ring-primary">
+            </div>
+          </div>
+
+          <!-- 12-Col Split: 8 Cols Product Grid + 4 Cols Cart & Checkout -->
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-start">
+
+            <!-- Left 8 Cols: Product Catalog -->
+            <div class="lg:col-span-8">
+              <div id="productGrid" class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-lg items-stretch">
+                <!-- Products rendered by JS from catalog array -->
+              </div>
+            </div>
+
+            <!-- Right 4 Cols: Cart & Checkout Panel -->
+            <aside id="keranjang-panel" class="lg:col-span-4 bg-surface border border-charcoal rounded-sm flex flex-col">
+              <header class="p-gutter-lg border-b border-outline bg-charcoal text-on-charcoal flex items-center justify-between">
+                <div>
+                  <span class="font-label text-label-sm text-primary-container uppercase block">RINGKASAN BELANJA</span>
+                  <h2 class="font-headline text-title-lg text-on-charcoal mt-gutter-xs" data-design-text-token="title-lg">Keranjang Pesanan</h2>
+                </div>
+                <span id="cartBadgeCount" class="inline-flex items-center justify-center min-w-[28px] h-7 px-gutter-sm bg-primary text-on-primary rounded-sm font-label text-label-sm tabular-nums">2</span>
+              </header>
+
+              <!-- Cart Items List -->
+              <div id="cartItemsContainer" class="divide-y divide-outline-variant max-h-[360px] overflow-y-auto">
+                <!-- Rendered by JS -->
+              </div>
+
+              <!-- Cost Summary & Checkout Form -->
+              <form onsubmit="submitOrder(event)" class="p-gutter-lg border-t border-outline bg-paper flex flex-col gap-gutter-md">
+                <div class="flex flex-col gap-gutter-xs">
+                  <label for="shippingMethod" class="font-label text-label-sm text-on-surface-variant uppercase">Metode Pengiriman</label>
+                  <select id="shippingMethod" onchange="renderCart()" class="w-full border border-outline rounded-sm px-gutter-md py-gutter-xs font-body text-body-md bg-surface focus:border-primary focus:ring-primary">
+                    <option value="0">Ambil di Sekretariat (Rp 0)</option>
+                    <option value="25000">Kurir Reguler Jabodetabek (Rp 25.000)</option>
+                    <option value="45000">Kargo Luar Kota (Rp 45.000)</option>
+                  </select>
+                </div>
+
+                <div class="border-t border-b border-outline py-gutter-sm flex flex-col gap-gutter-xs">
+                  <div class="flex items-center justify-between font-body text-body-md text-on-surface-variant">
+                    <span>Subtotal Produk</span>
+                    <span id="cartSubtotal" class="font-label tabular-nums text-on-surface">Rp 420.000</span>
+                  </div>
+                  <div id="memberSavingsRow" class="flex items-center justify-between font-body text-body-md text-on-success-container">
+                    <span>Hemat Harga Anggota</span>
+                    <span id="cartSavings" class="font-label tabular-nums">-Rp 80.000</span>
+                  </div>
+                  <div class="flex items-center justify-between font-body text-body-md text-on-surface-variant">
+                    <span>Ongkos Kirim</span>
+                    <span id="cartShipping" class="font-label tabular-nums text-on-surface">Rp 0</span>
+                  </div>
+                  <div class="flex items-center justify-between pt-gutter-xs border-t border-outline-variant">
+                    <span class="font-headline text-title-md text-on-surface">Total Bayar</span>
+                    <span id="cartTotal" class="font-headline text-title-lg text-primary tabular-nums">Rp 420.000</span>
+                  </div>
+                </div>
+
+                <div class="flex flex-col gap-gutter-xs">
+                  <span class="font-label text-label-sm text-on-surface-variant uppercase">Transfer ke Rekening KSU</span>
+                  <span class="font-label text-label-md text-on-surface tabular-nums">BSI 712-990-1122 (KSU SAR Hidayatullah)</span>
+                </div>
+
+                <div class="flex flex-col gap-gutter-xs">
+                  <label for="orderProof" class="font-label text-label-sm text-on-surface-variant uppercase">Unggah Bukti Pembayaran</label>
+                  <input id="orderProof" type="file" accept=".jpg,.jpeg,.png,.pdf" class="w-full border border-outline rounded-sm p-gutter-xs font-body text-body-md bg-surface">
+                </div>
+
+                <div id="orderSuccessMsg" hidden class="bg-success-container text-on-success-container p-gutter-md rounded-sm font-body text-body-md">
+                  Pesanan #KSU-2026-089 tercatat! Status: <strong>Menunggu Pembayaran / Verifikasi Pengurus</strong>.
+                </div>
+
+                <button type="submit" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="w-full inline-flex items-center justify-center bg-primary text-on-primary px-gutter-lg py-gutter-sm min-h-[44px] rounded-sm font-body text-label-lg hover:bg-charcoal hover:text-on-charcoal transition-colors duration-state-change">
+                  <span data-design-text-token="label-lg">Buat Pesanan Sekarang</span>
+                </button>
+              </form>
+            </aside>
+
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Footer (Shell parity with BerandaPublik) -->
+    <footer class="bg-charcoal text-on-charcoal border-t border-charcoal-muted">
+      <div class="max-w-[1280px] mx-auto px-gutter-lg py-gutter-lg flex flex-col sm:flex-row items-center justify-between gap-gutter-md">
+        <span class="font-body text-body-md text-outline">Copyright © 2026 SAR Hidayatullah Pusat &amp; Koperasi Serba Usaha (KSU).</span>
+        <span class="font-label text-label-sm text-outline uppercase tabular-nums">SK POTENSI BASARNAS: B/868/BNP.02.01/II/BSN-2022</span>
+      </div>
+    </footer>
+
+  </div>
+
+  <!-- Mobile Navigation Drawer -->
+  <dialog id="modalDrawer" data-component-id="modal-drawer" data-component-type="modal" data-component-variant="drawer" aria-labelledby="modal-drawer-title" class="bg-charcoal text-on-charcoal border-l border-charcoal-muted p-0 w-full max-w-sm min-h-screen ml-auto mr-0 my-0 backdrop:bg-charcoal/70">
+    <header class="flex items-center justify-between p-gutter-lg border-b border-charcoal-muted">
+      <h2 id="modal-drawer-title" class="font-headline text-title-lg text-on-charcoal">Menu Portal SAR</h2>
+      <button type="button" onclick="document.getElementById(&#39;modalDrawer&#39;).close()" aria-label="Tutup menu" class="inline-flex items-center justify-center w-9 h-9 border border-charcoal-muted text-on-charcoal rounded-sm">
+        <span class="material-symbols-outlined text-[20px]" aria-hidden="true">close</span>
+      </button>
+    </header>
+    <nav class="p-gutter-lg flex flex-col gap-gutter-sm">
+      <a href="../beranda-publik/BerandaPublik.html#beranda" class="font-body text-body-lg text-on-charcoal py-gutter-sm border-b border-charcoal-muted">Beranda</a>
+      <a href="../beranda-publik/BerandaPublik.html#donasi" class="font-body text-body-lg text-on-charcoal py-gutter-sm border-b border-charcoal-muted">Program Donasi</a>
+      <a href="../beranda-publik/BerandaPublik.html#realisasi" class="font-body text-body-lg text-on-charcoal py-gutter-sm border-b border-charcoal-muted">Laporan Realisasi</a>
+      <a href="../beranda-publik/BerandaPublik.html#berita-agenda" class="font-body text-body-lg text-on-charcoal py-gutter-sm border-b border-charcoal-muted">Berita &amp; Agenda</a>
+      <a href="#katalog" onclick="document.getElementById(&#39;modalDrawer&#39;).close()" class="font-body text-body-lg text-accent py-gutter-sm border-b border-charcoal-muted">Toko SAR</a>
+    </nav>
+  </dialog>
+
+  <script data-stitch-original-script="ef5d774f19eceac4===../../images/prod_seragam_pdl.jpg|||e89bd864c8ec0103===../../images/prod_rompi_taktikal.jpg|||7facb33ac15ced2d===../../images/prod_helm_rescue.jpg|||39247eb4706e569a===../../images/prod_carabiner_set.jpg|||572252c4b9964ce7===../../images/prod_tas_medis.jpg|||c098a3ca0b259621===../../images/prod_tenda_lipat.jpg">
+    var products = [
+      {
+        id: 'p1',
+        name: 'Seragam PDL Lapangan SAR',
+        category: 'Seragam PDH/PDL',
+        pricePublic: 260000,
+        priceMember: 210000,
+        stock: 24,
+        image: 'https://lh3.googleusercontent.com/aida/ALJJyrDAw0cPGCAhIocq5s63py42VT4He72m2nkCVVU12nnveqBRiUoglBhR3NEgqC8xbZ_luh0xUk2TgxpmesWr6mMJa2CQrFpMcHPr5AVIGTfs3q1VeD8SE3LRXNctOYQFfYy2-ypfvtWgP_PCJII3i6LH56J2hRiU9Off1c9pks1lL1n4a0QTTQtAFIfuNuQkUkcgbJHbjRIQ1fLI39ok8e_2lSsUPMDOFtVKcXMRivizFZ5hVGt9RyGjDw',
+        desc: 'Bahan ripstop tahan robek dengan reflektor malam dan bordir resmi SAR Hidayatullah.'
+      },
+      {
+        id: 'p2',
+        name: 'Rompi Taktikal Reflektif',
+        category: 'Pakaian/Taktikal',
+        pricePublic: 320000,
+        priceMember: 265000,
+        stock: 15,
+        image: 'https://lh3.googleusercontent.com/aida/ALJJyrDZ0rF1RKEqOv-_RzCRLjwphDrIB_g1vhu77gyC-GcBfATD-bZsuMt4n9jZlWtY3vmlTBhQF66s4X7PbPef0QwxSMrvtEUp2VO3K-ionovDu6dr1yzNJwIhOFEEJd8dLTLoFtQrH6f5T85sLT6qUJCVEJs5GKNFP2ljAAi9H_a6aJt3xHUvhRdaW2kb5jgctarGZouYB9qILUDOIrPokNlWBQwab8RknBep64-r3K50S__RpxhhyrnX5pe2vg',
+        desc: 'Multi-pocket vest dengan slot HT, kompas, dan pita reflektif visibilitas tinggi.'
+      },
+      {
+        id: 'p3',
+        name: 'Helm Rescue Standar EN',
+        category: 'Peralatan SAR/Rescue',
+        pricePublic: 250000,
+        priceMember: 210000,
+        stock: 18,
+        image: 'https://lh3.googleusercontent.com/aida/ALJJyrCbXvT-r7ObqOZlYET69UeersE-VgJ8oLYNU2gvVcBMi4z8sc31Cc04_XP98ZqqEnBRLRsxyT2m5NNeh_gydwdo8A89YI314v1ro9sOJyYfgtMUZVET5sjpveF86rh-VpTToPQpZNZykegQPxGMH7Qe0LJ9TkEzyEPgSSGN48uIM_3EhKPIuO032Gkzi-NIsqOknFmSPFh5zpOpmwyAsLXAiFhS3Ri9AAmPajrRV4ft9453oMryD8-5_Q',
+        desc: 'Pelindung kepala ABS tahan benturan, klip headlamp, dan tali dagu adjustable.'
+      },
+      {
+        id: 'p4',
+        name: 'Set Carabiner & Descender',
+        category: 'Peralatan SAR/Rescue',
+        pricePublic: 440000,
+        priceMember: 375000,
+        stock: 11,
+        image: 'https://lh3.googleusercontent.com/aida/ALJJyrBvHw4EIGGfTfkoMgyA-WcX3jgeIyppW--4yjPW-0nRsusTwC9N6PLI__L8kPlV3B9WIRz7tFfO-rDDiCmCGfBCFMBifEa-xJIKV5zWUmO7OeDlXRvYFh8h0n5Ftcpk3wN5Jj4pBQPqVUDbKWkxS8sr2dwEIU05uToAHCtGj5L5HI1QaMSpkIMwm0OR__teWIFvwHWOXsFuM6n9DxWKtvOhJ7FvUcXoplxqDi5npOLvogS1MewF_LzLtXs',
+        desc: '2 carabiner screwgate alloy 25kN, figure-8 descender, dan webbing sling 120cm.'
+      },
+      {
+        id: 'p5',
+        name: 'Tas Medis MFR 35L',
+        category: 'Peralatan SAR/Rescue',
+        pricePublic: 520000,
+        priceMember: 445000,
+        stock: 9,
+        image: 'https://lh3.googleusercontent.com/aida/ALJJyrBLo0PZ1EcukzfwaQjzVnDcKVr_it9sWzViqxpVt7jl_6YJcmTQ9HVXtN3yhgmXZ3eXGBR9QUNxOtcCZjtrvtK7oCff9vnpOTbWt9p8RM-in3f-17b6XArBS-RiGsSMRkdXbKamkQW52O6Fzi9LIB2QEP92XyRBYwPv6CempMWTvGkHwE4mHhNy7rk_la3w3R7wvTqLyWveYhg4RHAH9pdl5i7GUeMgu5y_HtmyHf80HyeAYHny',
+        desc: 'Ransel trauma medis tahan air dengan sekat modular untuk perlengkapan P3K darurat.'
+      },
+      {
+        id: 'p6',
+        name: 'Tenda Dome Darurat 4P',
+        category: 'Camping/Logistik',
+        pricePublic: 780000,
+        priceMember: 660000,
+        stock: 7,
+        image: 'https://lh3.googleusercontent.com/aida/ALJJyrCZnTbRouR8HXp2P07H21n_yHupZTJkbYb-GpBy4fleNiA7ScM1Mbkc9_Dw70yQSWIdKjlI40HEHV7b814wAPmIWDu9lCXNv9OMzGsL2YXxOpC5wXaZf3AWCpzel8UX8QZHqEO2Rvt5QnpwN03VE8X_byjEB_QuJje0dAitSVB5ssqDjzQ4Ks3xIxOZUmD5pLwmabX9pQujwX0X8e6ryHgR0y785lDPyLGbteN2COWtCxG9fp3trF4RQw',
+        desc: 'Tenda double-layer tahan hujan deras dengan rangka alloy ringan dan tas kompresi.'
+      }
+    ];
+
+    var isMemberMode = true;
+    var activeCategory = 'all';
+    var cart = [
+      { id: 'p1', qty: 1 },
+      { id: 'p3', qty: 1 }
+    ];
+
+    function formatRp(num) {
+      return 'Rp ' + num.toLocaleString('id-ID');
+    }
+
+    function toggleMemberMode(member) {
+      isMemberMode = member;
+      var btnGuest = document.getElementById('btnModeGuest');
+      var btnMember = document.getElementById('btnModeMember');
+      if (isMemberMode) {
+        btnMember.className = 'px-gutter-md py-gutter-xs rounded-sm font-label text-label-sm uppercase border border-primary bg-primary text-on-primary transition-colors duration-state-change';
+        btnGuest.className = 'px-gutter-md py-gutter-xs rounded-sm font-label text-label-sm uppercase border border-outline text-on-charcoal bg-charcoal hover:bg-charcoal-muted transition-colors duration-state-change';
+      } else {
+        btnGuest.className = 'px-gutter-md py-gutter-xs rounded-sm font-label text-label-sm uppercase border border-primary bg-primary text-on-primary transition-colors duration-state-change';
+        btnMember.className = 'px-gutter-md py-gutter-xs rounded-sm font-label text-label-sm uppercase border border-outline text-on-charcoal bg-charcoal hover:bg-charcoal-muted transition-colors duration-state-change';
+      }
+      renderProducts();
+      renderCart();
+    }
+
+    function filterCategory(cat, btn) {
+      activeCategory = cat;
+      var buttons = document.querySelectorAll('.cat-btn');
+      buttons.forEach(function (el) {
+        el.classList.remove('bg-charcoal', 'text-on-charcoal', 'border-charcoal');
+        el.classList.add('bg-surface', 'text-on-surface', 'border-outline');
+      });
+      btn.classList.remove('bg-surface', 'text-on-surface', 'border-outline');
+      btn.classList.add('bg-charcoal', 'text-on-charcoal', 'border-charcoal');
+      applyProductFilters();
+    }
+
+    function applyProductFilters() {
+      renderProducts();
+    }
+
+    function renderProducts() {
+      var query = (document.getElementById('searchProduct').value || '').toLowerCase();
+      var grid = document.getElementById('productGrid');
+      var filtered = products.filter(function (p) {
+        var catMatch = activeCategory === 'all' || p.category === activeCategory;
+        var textMatch = p.name.toLowerCase().indexOf(query) !== -1 || p.desc.toLowerCase().indexOf(query) !== -1;
+        return catMatch && textMatch;
+      });
+
+      grid.innerHTML = filtered.map(function (p) {
+        var activePrice = isMemberMode ? p.priceMember : p.pricePublic;
+        var priceBlock = isMemberMode
+          ? '<div class="flex flex-col">' +
+              '<span class="font-label text-label-sm text-on-surface-variant line-through tabular-nums">' + formatRp(p.pricePublic) + ' (Umum)</span>' +
+              '<span class="font-headline text-title-lg text-primary tabular-nums">' + formatRp(p.priceMember) + '</span>' +
+            '</div>'
+          : '<div class="flex flex-col">' +
+              '<span class="font-label text-label-sm text-on-surface-variant tabular-nums">Anggota: ' + formatRp(p.priceMember) + '</span>' +
+              '<span class="font-headline text-title-lg text-on-surface tabular-nums">' + formatRp(p.pricePublic) + '</span>' +
+            '</div>';
+
+        return (
+          '<article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="h-full bg-surface text-on-surface border border-outline rounded-sm overflow-hidden flex flex-col justify-between">' +
+            '<div>' +
+              '<div class="aspect-square bg-paper border-b border-outline overflow-hidden">' +
+                '<img src="' + p.image + '" alt="' + p.name + '" class="w-full h-full object-cover" />' +
+              '</div>' +
+              '<div class="p-gutter-lg flex flex-col gap-gutter-xs">' +
+                '<div class="flex items-center justify-between gap-gutter-xs">' +
+                  '<span class="font-label text-label-sm text-primary uppercase">' + p.category + '</span>' +
+                  '<span class="font-label text-label-sm text-on-surface-variant tabular-nums">Stok: ' + p.stock + '</span>' +
+                '</div>' +
+                '<h3 class="font-headline text-title-lg text-on-surface">' + p.name + '</h3>' +
+                '<p class="font-body text-body-md text-on-surface-variant text-pretty">' + p.desc + '</p>' +
+              '</div>' +
+            '</div>' +
+            '<footer class="p-gutter-lg pt-gutter-md border-t border-outline-variant flex items-center justify-between gap-gutter-sm">' +
+              priceBlock +
+              '<button type="button" onclick="addToCart(\'' + p.id + '\')" class="inline-flex items-center justify-center bg-primary text-on-primary px-gutter-md py-gutter-sm min-h-10 rounded-sm font-body text-label-lg hover:bg-charcoal hover:text-on-charcoal transition-colors duration-state-change shrink-0">' +
+                '+ Keranjang' +
+              '</button>' +
+            '</footer>' +
+          '</article>'
+        );
+      }).join('');
+    }
+
+    function addToCart(productId) {
+      var found = cart.find(function (item) { return item.id === productId; });
+      if (found) {
+        found.qty += 1;
+      } else {
+        cart.push({ id: productId, qty: 1 });
+      }
+      document.getElementById('orderSuccessMsg').hidden = true;
+      renderCart();
+    }
+
+    function updateQty(productId, delta) {
+      var item = cart.find(function (i) { return i.id === productId; });
+      if (!item) return;
+      item.qty += delta;
+      if (item.qty <= 0) {
+        cart = cart.filter(function (i) { return i.id !== productId; });
+      }
+      renderCart();
+    }
+
+    function renderCart() {
+      var container = document.getElementById('cartItemsContainer');
+      var totalCount = 0;
+      var subtotal = 0;
+      var publicTotal = 0;
+
+      if (cart.length === 0) {
+        container.innerHTML = '<div class="p-gutter-lg text-center font-body text-body-md text-on-surface-variant">Keranjang belanja masih kosong. Pilih perlengkapan SAR dari katalog.</div>';
+      } else {
+        container.innerHTML = cart.map(function (item) {
+          var p = products.find(function (prod) { return prod.id === item.id; });
+          if (!p) return '';
+          totalCount += item.qty;
+          var unitPrice = isMemberMode ? p.priceMember : p.pricePublic;
+          subtotal += unitPrice * item.qty;
+          publicTotal += p.pricePublic * item.qty;
+
+          return (
+            '<div class="p-gutter-md flex items-start justify-between gap-gutter-sm">' +
+              '<div class="flex flex-col gap-gutter-xs">' +
+                '<span class="font-headline text-title-md text-on-surface">' + p.name + '</span>' +
+                '<span class="font-label text-label-sm text-primary tabular-nums">' + formatRp(unitPrice) + '</span>' +
+              '</div>' +
+              '<div class="flex items-center gap-gutter-xs shrink-0">' +
+                '<button type="button" onclick="updateQty(\'' + p.id + '\', -1)" aria-label="Kurangi jumlah" class="w-8 h-8 border border-outline bg-paper text-on-surface rounded-sm font-label text-label-md hover:border-charcoal">-</button>' +
+                '<span class="w-6 text-center font-label text-label-md tabular-nums">' + item.qty + '</span>' +
+                '<button type="button" onclick="updateQty(\'' + p.id + '\', 1)" aria-label="Tambah jumlah" class="w-8 h-8 border border-outline bg-paper text-on-surface rounded-sm font-label text-label-md hover:border-charcoal">+</button>' +
+              '</div>' +
+            '</div>'
+          );
+        }).join('');
+      }
+
+      var shipping = parseInt(document.getElementById('shippingMethod').value || '0', 10);
+      var savings = isMemberMode ? (publicTotal - subtotal) : 0;
+
+      document.getElementById('headerCartCount').textContent = totalCount;
+      document.getElementById('cartBadgeCount').textContent = totalCount;
+      document.getElementById('cartSubtotal').textContent = formatRp(subtotal);
+      document.getElementById('cartShipping').textContent = formatRp(shipping);
+      document.getElementById('cartTotal').textContent = formatRp(subtotal + shipping);
+
+      var savingsRow = document.getElementById('memberSavingsRow');
+      if (isMemberMode && savings > 0) {
+        savingsRow.hidden = false;
+        document.getElementById('cartSavings').textContent = '-' + formatRp(savings);
+      } else {
+        savingsRow.hidden = true;
+      }
+    }
+
+    function submitOrder(e) {
+      e.preventDefault();
+      if (cart.length === 0) return;
+      document.getElementById('orderSuccessMsg').hidden = false;
+    }
+
+    renderProducts();
+    renderCart();
+  </script>
+
+
+</body></html>

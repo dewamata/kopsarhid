@@ -1,0 +1,772 @@
+<!DOCTYPE html><html lang="id" class="scroll-smooth"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Portal Publik &amp; Donasi — SAR Hidayatullah KSU</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="77a0d5d8cbb7d29a===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#C2410C',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#FFDBCE',
+        'on-primary-container': '#370E00',
+        'accent': '#EA580C',
+        'on-accent': '#212121',
+        'charcoal': '#1A1C1F',
+        'on-charcoal': '#FFFFFF',
+        'charcoal-muted': '#2F3034',
+        'paper': '#F0F0F4',
+        'on-paper': '#1A1C1F',
+        'surface': '#FFFFFF',
+        'on-surface': '#1A1C1F',
+        'surface-variant': '#E2E2E6',
+        'on-surface-variant': '#45474A',
+        'outline': '#C6C6CA',
+        'outline-variant': '#E2E2E6',
+        'success': '#15803D',
+        'on-success': '#FFFFFF',
+        'success-container': '#DCFCE7',
+        'on-success-container': '#14532D',
+        'warning': '#B45309',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FEF3C7',
+        'on-warning-container': '#78350F',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFDAD6',
+        'on-error-container': '#410002',
+      },
+      borderRadius: {
+        'none': '0px',
+        'sm': '2px',
+        'DEFAULT': '2px',
+        'md': '4px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '56px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Chakra Petch"', 'sans-serif'],
+        'headline': ['"Chakra Petch"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"IBM Plex Mono"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['48px', { lineHeight: '54px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['32px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '30px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '21px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.25px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.5px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.5px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block; width: 1em; height: 1em; line-height: 1 !important;
+      box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="min-h-screen flex flex-col">
+
+    <!-- Top Navigation Bar -->
+    <header class="sticky top-0 z-40 bg-charcoal text-on-charcoal border-b border-charcoal-muted">
+      <div class="max-w-[1280px] mx-auto px-gutter-lg h-16 flex items-center justify-between gap-gutter-md">
+        <a href="#beranda" class="flex items-center gap-gutter-sm shrink-0">
+          <span class="inline-flex items-center justify-center w-9 h-9 bg-primary text-on-primary rounded-sm font-headline text-title-md">SH</span>
+          <div class="flex flex-col">
+            <span class="font-headline text-title-md text-on-charcoal leading-none" data-design-text-token="title-md">SAR HIDAYATULLAH</span>
+            <span class="font-label text-label-sm text-outline uppercase leading-none mt-gutter-xs" data-design-text-token="label-sm">KSU &amp; PORTAL PUBLIK</span>
+          </div>
+        </a>
+
+        <nav aria-label="Navigasi Utama" class="hidden lg:flex items-center gap-gutter-lg">
+          <a href="#beranda" class="font-body text-label-lg text-on-charcoal hover:text-accent transition-colors duration-state-change">Beranda</a>
+          <a href="#donasi" class="font-body text-label-lg text-outline hover:text-on-charcoal transition-colors duration-state-change">Program Donasi</a>
+          <a href="#realisasi" class="font-body text-label-lg text-outline hover:text-on-charcoal transition-colors duration-state-change">Laporan Realisasi</a>
+          <a href="#berita-agenda" class="font-body text-label-lg text-outline hover:text-on-charcoal transition-colors duration-state-change">Berita &amp; Agenda</a>
+          <a href="../toko-sar/TokoSar.html" class="font-body text-label-lg text-outline hover:text-on-charcoal transition-colors duration-state-change">Toko SAR</a>
+        </nav>
+
+        <div class="hidden md:flex items-center gap-gutter-sm shrink-0">
+          <a href="../autentikasi/Autentikasi.html" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="inline-flex items-center justify-center bg-charcoal text-on-charcoal border border-outline px-gutter-md py-gutter-xs min-h-10 rounded-sm font-body text-label-lg transition-colors duration-state-change hover:bg-charcoal-muted">
+            <span data-design-text-token="label-lg">Masuk Anggota</span>
+          </a>
+          <button type="button" onclick="openDaftarModal()" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center bg-primary text-on-primary px-gutter-md py-gutter-xs min-h-10 rounded-sm font-body text-label-lg transition-colors duration-state-change hover:bg-accent">
+            <span data-design-text-token="label-lg">Daftar Relawan</span>
+          </button>
+        </div>
+
+        <button type="button" onclick="document.getElementById(&#39;modalDrawer&#39;).showModal()" aria-label="Buka menu navigasi" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" class="lg:hidden inline-flex items-center justify-center w-10 h-10 bg-charcoal text-on-charcoal border border-charcoal-muted rounded-sm">
+          <span class="material-symbols-outlined text-[22px]" aria-hidden="true">menu</span>
+        </button>
+      </div>
+    </header>
+
+    <main class="flex-1">
+
+      <!-- Band 1: Hero Section (Charcoal Polarity) -->
+      <section id="beranda" class="bg-charcoal text-on-charcoal border-b border-charcoal-muted">
+        <div class="max-w-[1280px] mx-auto px-gutter-lg py-section">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-center">
+
+            <!-- Left: Viewfinder-Framed Field Photography -->
+            <div class="lg:col-span-6">
+              <div class="relative border border-charcoal-muted bg-charcoal-muted p-gutter-xs">
+                <!-- Viewfinder Corner Brackets (non-blocking) -->
+                <span class="pointer-events-none absolute top-0 left-0 w-5 h-5 border-t-2 border-l-2 border-accent z-10"></span>
+                <span class="pointer-events-none absolute top-0 right-0 w-5 h-5 border-t-2 border-r-2 border-accent z-10"></span>
+                <span class="pointer-events-none absolute bottom-0 left-0 w-5 h-5 border-b-2 border-l-2 border-accent z-10"></span>
+                <span class="pointer-events-none absolute bottom-0 right-0 w-5 h-5 border-b-2 border-r-2 border-accent z-10"></span>
+
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrAidLSSAkmLGPXk4RRr7e3dTkyR0Uk1RRVgP3H9YAB-jZ-z7-GFhhRjfYTuGqZLvMKZLPgi2mKjMpfu1rfJpWSgZG9NI5KgwNcbG5GY-tJBpc4qIDEmzKXhdYhtKDl9XdjUikPrlcn3xTrD6-v0gaqNI00XSfAV-YoCxd2tAMTYuS8WN4LEUwmZyvNAkNTBooqlomYjmkQ_og9uft_nqq83AOdCKVNV3WR_21g9dsAzVw1KNVYkBOEbRHw" alt="Relawan SAR Hidayatullah berkoordinasi di posko logistik tanggap darurat" class="w-full aspect-video object-cover" data-stitch-original-src="6ff8914eb945d1f6===../../images/hero_sar_operation.jpg">
+
+                <div class="flex flex-wrap items-center justify-between gap-gutter-sm px-gutter-sm py-gutter-sm bg-charcoal border-t border-charcoal-muted">
+                  <div class="flex items-center gap-gutter-xs">
+                    <span data-component-id="badge-dot" data-component-type="badge" data-component-variant="dot" role="status" aria-label="Posko siaga aktif" class="inline-block w-2.5 h-2.5 rounded-full bg-accent"></span>
+                    <span class="font-label text-label-sm text-on-charcoal uppercase" data-design-text-token="label-sm">POSKO SIAGA 24 JAM · POTENSI BASARNAS</span>
+                  </div>
+                  <span class="font-label text-label-sm text-outline tabular-nums" data-design-text-token="label-sm">WA DARURAT: 08-123-50-111-87</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Right: Mission Copy & Primary CTAs -->
+            <div class="lg:col-span-6 flex flex-col gap-gutter-lg">
+              <div class="flex items-center gap-gutter-sm">
+                <span class="font-label text-label-md text-accent uppercase" data-design-text-token="label-md">IKHLAS · TERAMPIL · HUMANIS</span>
+              </div>
+
+              <h1 class="font-headline text-display-lg-mobile lg:text-display-lg text-on-charcoal text-balance" data-design-text-token="display-lg">
+                Untuk Bangsa, Untuk Semua. Tanpa Tapi Tanpa Nanti.
+              </h1>
+
+              <p class="font-body text-body-lg text-outline max-w-prose text-pretty" data-design-text-token="body-lg">
+                Portal resmi transparansi program kemanusiaan SAR Hidayatullah dan sistem kemandirian ekonomi relawan melalui Koperasi Serba Usaha (KSU). Salurkan donasi secara terukur atau bergabung sebagai relawan siaga bencana.
+              </p>
+
+              <div class="flex flex-wrap items-center gap-gutter-md pt-gutter-xs">
+                <button type="button" onclick="openDonasiModal(&#39;Operasional Posko &amp; Natura Relawan&#39;, 100000)" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="inline-flex items-center justify-center gap-gutter-sm bg-primary text-on-primary px-gutter-lg py-gutter-sm min-h-[48px] rounded-sm font-body text-label-lg transition-colors duration-state-change hover:bg-accent">
+                  <span class="material-symbols-outlined text-[20px]" aria-hidden="true">volunteer_activism</span>
+                  <span data-design-text-token="label-lg">Donasi Sekarang</span>
+                </button>
+
+                <button type="button" onclick="openDaftarModal()" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="inline-flex items-center justify-center gap-gutter-sm bg-charcoal text-on-charcoal border border-outline px-gutter-lg py-gutter-sm min-h-[48px] rounded-sm font-body text-label-lg transition-colors duration-state-change hover:bg-charcoal-muted">
+                  <span data-design-text-token="label-lg">Daftar Anggota Relawan</span>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Transparency Telemetry Strip -->
+          <div class="mt-gutter-xl pt-gutter-lg border-t border-charcoal-muted grid grid-cols-2 lg:grid-cols-4 gap-gutter-md">
+            <div class="border-l border-charcoal-muted pl-gutter-md">
+              <span class="font-label text-label-sm text-outline uppercase block" data-design-text-token="label-sm">DONASI TERKUMPUL (2026)</span>
+              <span class="font-headline text-title-lg text-on-charcoal tabular-nums mt-gutter-xs block" data-design-text-token="title-lg">Rp 184.650.000</span>
+            </div>
+            <div class="border-l border-charcoal-muted pl-gutter-md">
+              <span class="font-label text-label-sm text-outline uppercase block" data-design-text-token="label-sm">DANA TERSALURKAN</span>
+              <span class="font-headline text-title-lg text-accent tabular-nums mt-gutter-xs block" data-design-text-token="title-lg">Rp 152.400.000</span>
+            </div>
+            <div class="border-l border-charcoal-muted pl-gutter-md">
+              <span class="font-label text-label-sm text-outline uppercase block" data-design-text-token="label-sm">POSKO TANGGAP DARURAT</span>
+              <span class="font-headline text-title-lg text-on-charcoal tabular-nums mt-gutter-xs block" data-design-text-token="title-lg">8 Wilayah</span>
+            </div>
+            <div class="border-l border-charcoal-muted pl-gutter-md">
+              <span class="font-label text-label-sm text-outline uppercase block" data-design-text-token="label-sm">ANGGOTA KSU RELAWAN</span>
+              <span class="font-headline text-title-lg text-on-charcoal tabular-nums mt-gutter-xs block" data-design-text-token="title-lg">412 Aktif</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Band 2: Modul Donasi Program (Paper Polarity) -->
+      <section id="donasi" class="bg-paper text-on-paper border-b border-outline">
+        <div class="max-w-[1280px] mx-auto px-gutter-lg py-section">
+          <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-gutter-lg pb-gutter-lg border-b border-outline">
+            <div>
+              <span class="font-label text-label-md text-primary uppercase" data-design-text-token="label-md">PROGRAM DERMA KEMANUSIAAN</span>
+              <h2 class="font-headline text-headline-lg text-on-surface mt-gutter-xs" data-design-text-token="headline-lg">Salurkan Dukungan Program Aktif</h2>
+            </div>
+
+            <!-- Quick Nominal Selector -->
+            <div class="flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-sm text-on-surface-variant uppercase" data-design-text-token="label-sm">PILIH NOMINAL CEPAT</span>
+              <div class="flex flex-wrap items-center gap-gutter-xs" role="group" aria-label="Pilihan nominal donasi cepat">
+                <button type="button" onclick="selectNominal(50000, this)" class="nominal-btn bg-surface text-on-surface border border-outline px-gutter-md py-gutter-xs rounded-sm font-label text-label-md tabular-nums hover:border-charcoal transition-colors duration-state-change">Rp 50.000</button>
+                <button type="button" onclick="selectNominal(100000, this)" class="nominal-btn bg-charcoal text-on-charcoal border border-charcoal px-gutter-md py-gutter-xs rounded-sm font-label text-label-md tabular-nums transition-colors duration-state-change">Rp 100.000</button>
+                <button type="button" onclick="selectNominal(250000, this)" class="nominal-btn bg-surface text-on-surface border border-outline px-gutter-md py-gutter-xs rounded-sm font-label text-label-md tabular-nums hover:border-charcoal transition-colors duration-state-change">Rp 250.000</button>
+                <button type="button" onclick="selectNominal(500000, this)" class="nominal-btn bg-surface text-on-surface border border-outline px-gutter-md py-gutter-xs rounded-sm font-label text-label-md tabular-nums hover:border-charcoal transition-colors duration-state-change">Rp 500.000</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- 3-Column Program Grid -->
+          <div class="mt-gutter-xl grid grid-cols-1 md:grid-cols-3 gap-gutter-lg items-stretch">
+
+            <!-- Program 1 -->
+            <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="h-full bg-surface text-on-surface border border-outline rounded-sm p-gutter-lg flex flex-col justify-between gap-gutter-md">
+              <div class="flex flex-col gap-gutter-sm">
+                <header class="flex items-center justify-between gap-gutter-sm">
+                  <span class="font-label text-label-sm text-primary uppercase" data-design-text-token="label-sm">OPERASIONAL · BULANAN</span>
+                  <span class="font-label text-label-sm text-on-surface-variant tabular-nums" data-design-text-token="label-sm">78%</span>
+                </header>
+                <h3 class="font-headline text-title-lg text-on-surface" data-design-text-token="title-lg">Operasional Posko &amp; Natura Relawan</h3>
+                <p class="font-body text-body-md text-on-surface-variant text-pretty" data-design-text-token="body-md">
+                  Dukungan kantor pusat operasional, divisi telekomunikasi darurat, dan logistik natura relawan siaga.
+                </p>
+              </div>
+
+              <div class="flex flex-col gap-gutter-md">
+                <div>
+                  <div class="w-full h-2 bg-surface-variant overflow-hidden">
+                    <div class="h-full bg-accent w-[78%]"></div>
+                  </div>
+                  <div class="flex items-center justify-between mt-gutter-sm">
+                    <div>
+                      <span class="font-label text-label-sm text-on-surface-variant block">TERKUMPUL</span>
+                      <span class="font-label text-label-md text-on-surface tabular-nums">Rp 62.400.000</span>
+                    </div>
+                    <div class="text-right">
+                      <span class="font-label text-label-sm text-on-surface-variant block">TARGET</span>
+                      <span class="font-label text-label-md text-on-surface-variant tabular-nums">Rp 80.000.000</span>
+                    </div>
+                  </div>
+                </div>
+
+                <footer class="pt-gutter-md border-t border-outline-variant">
+                  <button type="button" onclick="openDonasiModal(&#39;Operasional Posko &amp; Natura Relawan&#39;, selectedNominal)" class="w-full inline-flex items-center justify-center bg-primary text-on-primary px-gutter-md py-gutter-sm min-h-[44px] rounded-sm font-body text-label-lg hover:bg-charcoal hover:text-on-charcoal transition-colors duration-state-change">
+                    <span data-design-text-token="label-lg">Donasi Sekarang</span>
+                  </button>
+                </footer>
+              </div>
+            </article>
+
+            <!-- Program 2 -->
+            <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="h-full bg-surface text-on-surface border border-outline rounded-sm p-gutter-lg flex flex-col justify-between gap-gutter-md">
+              <div class="flex flex-col gap-gutter-sm">
+                <header class="flex items-center justify-between gap-gutter-sm">
+                  <span class="font-label text-label-sm text-primary uppercase" data-design-text-token="label-sm">PERALATAN · RESCUE</span>
+                  <span class="font-label text-label-sm text-on-surface-variant tabular-nums" data-design-text-token="label-sm">71%</span>
+                </header>
+                <h3 class="font-headline text-title-lg text-on-surface" data-design-text-token="title-lg">Pengadaan Peralatan Rescue &amp; Medis</h3>
+                <p class="font-body text-body-md text-on-surface-variant text-pretty" data-design-text-token="body-md">
+                  Kelengkapan peralatan perorangan, peralatan beregu, perlengkapan medis lapangan, dan alat pendukung evakuasi.
+                </p>
+              </div>
+
+              <div class="flex flex-col gap-gutter-md">
+                <div>
+                  <div class="w-full h-2 bg-surface-variant overflow-hidden">
+                    <div class="h-full bg-accent w-[71%]"></div>
+                  </div>
+                  <div class="flex items-center justify-between mt-gutter-sm">
+                    <div>
+                      <span class="font-label text-label-sm text-on-surface-variant block">TERKUMPUL</span>
+                      <span class="font-label text-label-md text-on-surface tabular-nums">Rp 71.250.000</span>
+                    </div>
+                    <div class="text-right">
+                      <span class="font-label text-label-sm text-on-surface-variant block">TARGET</span>
+                      <span class="font-label text-label-md text-on-surface-variant tabular-nums">Rp 100.000.000</span>
+                    </div>
+                  </div>
+                </div>
+
+                <footer class="pt-gutter-md border-t border-outline-variant">
+                  <button type="button" onclick="openDonasiModal(&#39;Pengadaan Peralatan Rescue &amp; Medis&#39;, selectedNominal)" class="w-full inline-flex items-center justify-center bg-primary text-on-primary px-gutter-md py-gutter-sm min-h-[44px] rounded-sm font-body text-label-lg hover:bg-charcoal hover:text-on-charcoal transition-colors duration-state-change">
+                    <span data-design-text-token="label-lg">Donasi Sekarang</span>
+                  </button>
+                </footer>
+              </div>
+            </article>
+
+            <!-- Program 3 -->
+            <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="h-full bg-surface text-on-surface border border-outline rounded-sm p-gutter-lg flex flex-col justify-between gap-gutter-md">
+              <div class="flex flex-col gap-gutter-sm">
+                <header class="flex items-center justify-between gap-gutter-sm">
+                  <span class="font-label text-label-sm text-primary uppercase" data-design-text-token="label-sm">DIKLAT · 14 HARI / 30 PESERTA</span>
+                  <span class="font-label text-label-sm text-on-surface-variant tabular-nums" data-design-text-token="label-sm">86%</span>
+                </header>
+                <h3 class="font-headline text-title-lg text-on-surface" data-design-text-token="title-lg">Diklat Potensi SAR &amp; MFR</h3>
+                <p class="font-body text-body-md text-on-surface-variant text-pretty" data-design-text-token="body-md">
+                  Pembinaan SAR Planning, Medical First Responder (MFR), praktik CSSR, serta Vertical dan Water Rescue.
+                </p>
+              </div>
+
+              <div class="flex flex-col gap-gutter-md">
+                <div>
+                  <div class="w-full h-2 bg-surface-variant overflow-hidden">
+                    <div class="h-full bg-accent w-[86%]"></div>
+                  </div>
+                  <div class="flex items-center justify-between mt-gutter-sm">
+                    <div>
+                      <span class="font-label text-label-sm text-on-surface-variant block">TERKUMPUL</span>
+                      <span class="font-label text-label-md text-on-surface tabular-nums">Rp 31.000.000</span>
+                    </div>
+                    <div class="text-right">
+                      <span class="font-label text-label-sm text-on-surface-variant block">TARGET</span>
+                      <span class="font-label text-label-md text-on-surface-variant tabular-nums">Rp 36.000.000</span>
+                    </div>
+                  </div>
+                </div>
+
+                <footer class="pt-gutter-md border-t border-outline-variant">
+                  <button type="button" onclick="openDonasiModal(&#39;Diklat Potensi SAR &amp; MFR&#39;, selectedNominal)" class="w-full inline-flex items-center justify-center bg-primary text-on-primary px-gutter-md py-gutter-sm min-h-[44px] rounded-sm font-body text-label-lg hover:bg-charcoal hover:text-on-charcoal transition-colors duration-state-change">
+                    <span data-design-text-token="label-lg">Donasi Sekarang</span>
+                  </button>
+                </footer>
+              </div>
+            </article>
+
+          </div>
+        </div>
+      </section>
+
+      <!-- Band 3: Laporan Realisasi Program (Surface Polarity — Ruled Table) -->
+      <section id="realisasi" class="bg-surface text-on-surface border-b border-outline">
+        <div class="max-w-[1280px] mx-auto px-gutter-lg py-section">
+          <div class="flex flex-col md:flex-row md:items-end justify-between gap-gutter-md pb-gutter-lg">
+            <div>
+              <span class="font-label text-label-md text-primary uppercase" data-design-text-token="label-md">TRANSPARANSI PENYALURAN</span>
+              <h2 class="font-headline text-headline-lg text-on-surface mt-gutter-xs" data-design-text-token="headline-lg">Laporan Realisasi Program</h2>
+            </div>
+
+            <!-- Filter Bar -->
+            <div class="flex flex-wrap items-center gap-gutter-sm">
+              <div class="flex flex-wrap items-center gap-gutter-xs" role="group" aria-label="Filter kategori realisasi">
+                <button type="button" onclick="filterRealisasi(&#39;all&#39;, this)" class="filter-cat-btn bg-charcoal text-on-charcoal border border-charcoal px-gutter-md py-gutter-xs rounded-sm font-label text-label-sm uppercase">Semua</button>
+                <button type="button" onclick="filterRealisasi(&#39;Tanggap Darurat&#39;, this)" class="filter-cat-btn bg-surface text-on-surface border border-outline px-gutter-md py-gutter-xs rounded-sm font-label text-label-sm uppercase hover:border-charcoal">Tanggap Darurat</button>
+                <button type="button" onclick="filterRealisasi(&#39;Peralatan&#39;, this)" class="filter-cat-btn bg-surface text-on-surface border border-outline px-gutter-md py-gutter-xs rounded-sm font-label text-label-sm uppercase hover:border-charcoal">Peralatan</button>
+                <button type="button" onclick="filterRealisasi(&#39;Diklat&#39;, this)" class="filter-cat-btn bg-surface text-on-surface border border-outline px-gutter-md py-gutter-xs rounded-sm font-label text-label-sm uppercase hover:border-charcoal">Diklat</button>
+              </div>
+              <select id="monthFilter" onchange="applyRealisasiFilters()" aria-label="Filter bulan realisasi" class="bg-surface text-on-surface border border-outline rounded-sm font-label text-label-sm py-gutter-xs px-gutter-md focus:border-primary focus:ring-primary">
+                <option value="all">Semua Bulan</option>
+                <option value="2026-12">Desember 2026</option>
+                <option value="2026-10">Oktober 2026</option>
+                <option value="2026-08">Agustus 2026</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="w-full overflow-x-auto">
+            <div data-component-id="table-standard" data-component-type="table" data-component-variant="standard" class="w-full border-t border-b border-charcoal bg-surface">
+              <table class="w-full border-collapse text-left">
+                <thead>
+                  <tr class="border-b border-outline bg-paper">
+                    <th scope="col" class="py-gutter-sm px-gutter-md font-label text-label-md text-on-surface-variant uppercase">
+                      <span data-design-text-token="label-md">Tanggal</span>
+                    </th>
+                    <th scope="col" class="py-gutter-sm px-gutter-md font-label text-label-md text-on-surface-variant uppercase">
+                      <span data-design-text-token="label-md">Kategori</span>
+                    </th>
+                    <th scope="col" class="py-gutter-sm px-gutter-md font-label text-label-md text-on-surface-variant uppercase">
+                      <span data-design-text-token="label-md">Uraian Penyaluran &amp; Lokasi</span>
+                    </th>
+                    <th scope="col" class="py-gutter-sm px-gutter-md font-label text-label-md text-on-surface-variant uppercase text-right">
+                      <span data-design-text-token="label-md">Nominal Disalurkan</span>
+                    </th>
+                    <th scope="col" class="py-gutter-sm px-gutter-md font-label text-label-md text-on-surface-variant uppercase text-right">
+                      <span data-design-text-token="label-md">Status</span>
+                    </th>
+                  </tr>
+                </thead>
+                <tbody id="realisasiBody" class="divide-y divide-outline-variant">
+                  <tr data-cat="Tanggap Darurat" data-month="2026-12" class="hover:bg-paper transition-colors duration-state-change">
+                    <td class="py-gutter-md px-gutter-md font-label text-label-md text-on-surface-variant tabular-nums whitespace-nowrap">18 Des 2026</td>
+                    <td class="py-gutter-md px-gutter-md font-label text-label-sm text-primary uppercase whitespace-nowrap">Tanggap Darurat</td>
+                    <td class="py-gutter-md px-gutter-md font-body text-body-md text-on-surface">Pengiriman logistik pangan &amp; tenda darurat Posko Banjir Sumatera</td>
+                    <td class="py-gutter-md px-gutter-md font-label text-label-md text-on-surface tabular-nums text-right whitespace-nowrap">Rp 42.500.000</td>
+                    <td class="py-gutter-md px-gutter-md text-right whitespace-nowrap">
+                      <span data-component-id="badge-status" data-component-type="badge" data-component-variant="status" role="status" class="inline-flex items-center px-gutter-sm py-gutter-xs bg-success-container text-on-success-container rounded-sm font-label text-label-sm uppercase">TERVERIFIKASI</span>
+                    </td>
+                  </tr>
+                  <tr data-cat="Peralatan" data-month="2026-12" class="hover:bg-paper transition-colors duration-state-change">
+                    <td class="py-gutter-md px-gutter-md font-label text-label-md text-on-surface-variant tabular-nums whitespace-nowrap">09 Des 2026</td>
+                    <td class="py-gutter-md px-gutter-md font-label text-label-sm text-primary uppercase whitespace-nowrap">Peralatan</td>
+                    <td class="py-gutter-md px-gutter-md font-body text-body-md text-on-surface">Pengadaan 12 set safety harness, helm rescue, dan tas medis beregu</td>
+                    <td class="py-gutter-md px-gutter-md font-label text-label-md text-on-surface tabular-nums text-right whitespace-nowrap">Rp 34.800.000</td>
+                    <td class="py-gutter-md px-gutter-md text-right whitespace-nowrap">
+                      <span data-component-id="badge-status" data-component-type="badge" data-component-variant="status" role="status" class="inline-flex items-center px-gutter-sm py-gutter-xs bg-success-container text-on-success-container rounded-sm font-label text-label-sm uppercase">TERVERIFIKASI</span>
+                    </td>
+                  </tr>
+                  <tr data-cat="Diklat" data-month="2026-10" class="hover:bg-paper transition-colors duration-state-change">
+                    <td class="py-gutter-md px-gutter-md font-label text-label-md text-on-surface-variant tabular-nums whitespace-nowrap">07 Okt 2026</td>
+                    <td class="py-gutter-md px-gutter-md font-label text-label-sm text-primary uppercase whitespace-nowrap">Diklat</td>
+                    <td class="py-gutter-md px-gutter-md font-body text-body-md text-on-surface">Pelatihan Kampus Tangguh Bencana Mahasiswa TC40 — Depok</td>
+                    <td class="py-gutter-md px-gutter-md font-label text-label-md text-on-surface tabular-nums text-right whitespace-nowrap">Rp 18.600.000</td>
+                    <td class="py-gutter-md px-gutter-md text-right whitespace-nowrap">
+                      <span data-component-id="badge-status" data-component-type="badge" data-component-variant="status" role="status" class="inline-flex items-center px-gutter-sm py-gutter-xs bg-success-container text-on-success-container rounded-sm font-label text-label-sm uppercase">TERVERIFIKASI</span>
+                    </td>
+                  </tr>
+                  <tr data-cat="Tanggap Darurat" data-month="2026-08" class="hover:bg-paper transition-colors duration-state-change">
+                    <td class="py-gutter-md px-gutter-md font-label text-label-md text-on-surface-variant tabular-nums whitespace-nowrap">23 Agu 2026</td>
+                    <td class="py-gutter-md px-gutter-md font-label text-label-sm text-primary uppercase whitespace-nowrap">Tanggap Darurat</td>
+                    <td class="py-gutter-md px-gutter-md font-body text-body-md text-on-surface">Pendampingan penyintas &amp; air bersih Gempa M7,7 Nagekeo, NTT</td>
+                    <td class="py-gutter-md px-gutter-md font-label text-label-md text-on-surface tabular-nums text-right whitespace-nowrap">Rp 56.500.000</td>
+                    <td class="py-gutter-md px-gutter-md text-right whitespace-nowrap">
+                      <span data-component-id="badge-status" data-component-type="badge" data-component-variant="status" role="status" class="inline-flex items-center px-gutter-sm py-gutter-xs bg-success-container text-on-success-container rounded-sm font-label text-label-sm uppercase">TERVERIFIKASI</span>
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Band 4: Berita & Artikel + Agenda Kegiatan (Paper Polarity) -->
+      <section id="berita-agenda" class="bg-paper text-on-paper border-b border-outline">
+        <div class="max-w-[1280px] mx-auto px-gutter-lg py-section">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl">
+
+            <!-- Left 7 Cols: Berita & Artikel -->
+            <div class="lg:col-span-7 flex flex-col gap-gutter-lg">
+              <div class="pb-gutter-md border-b border-outline">
+                <span class="font-label text-label-md text-primary uppercase" data-design-text-token="label-md">ARSIP AKSI LAPANGAN</span>
+                <h2 class="font-headline text-headline-lg text-on-surface mt-gutter-xs" data-design-text-token="headline-lg">Berita &amp; Rilis Resmi</h2>
+              </div>
+
+              <div class="flex flex-col gap-gutter-md">
+                <!-- News 1 (Featured Horizontal) -->
+                <article class="bg-surface border border-outline rounded-sm overflow-hidden grid grid-cols-1 sm:grid-cols-12">
+                  <img src="https://lh3.googleusercontent.com/aida/ALJJyrBHR3nwb4jO6SzNPk56RkyOpCwLtigVyAIKQd5oVJmiY8B2bbpnH4l5GOR3bKrYfnAD3i5L5TzZEhz_DiKiV-AazLe20wAYsFs1T6Z_Q0pjCDKeRVvY2gkZxb2GK6Jh6ADEPi-0x00EomYJeJOOnSjgYJ_lS8eieXvyY0dHNdp6IFVPFi9qrDk_F28VWFyDrLex6Zjg3I9c27pyNJ0ttHbPIEQLkIazJO5zS15JrGkMeRTOM0I" alt="Relawan SAR Hidayatullah mendampingi penyintas gempa Nagekeo NTT" class="sm:col-span-5 w-full h-44 sm:h-full object-cover border-b sm:border-b-0 sm:border-r border-outline" data-stitch-original-src="db26b1a4513a001d===../../images/news_nagekeo.jpg">
+                  <div class="sm:col-span-7 p-gutter-lg flex flex-col justify-between gap-gutter-sm">
+                    <div>
+                      <span class="font-label text-label-sm text-primary uppercase">23 AGU 2026 · NAGEKEO, NTT</span>
+                      <h3 class="font-headline text-title-lg text-on-surface mt-gutter-xs">SAR Hidayatullah Dampingi Penyintas Gempa Nagekeo di Tengah Cuaca Ekstrem</h3>
+                      <p class="font-body text-body-md text-on-surface-variant mt-gutter-xs">Tim tanggap darurat mendirikan layanan kesehatan keliling dan distribusi paket kebutuhan dasar.</p>
+                    </div>
+                  </div>
+                </article>
+
+                <!-- News 2 & 3 -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md items-stretch">
+                  <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full bg-surface border border-outline rounded-sm overflow-hidden flex flex-col">
+                    <img src="https://lh3.googleusercontent.com/aida/ALJJyrATHmIo_rQCCyXEmvqTLLEzrN81oEcCWbT64MFLw-pd4aPCwtoI6RkcokvXVlE1KBhs6Vvw6p-CuI4fnhj2w4A5ImY6ext_mAataIZ91Hz8zFEOCWOOIXxlg9brnnKIS2-H9DPdQ3tVtwxkDp37H2A0zoZ_sxZLhpE6N_24ERU1-EzdyOu6qNeyA6uTKk3ohl6ba1yjXPG8RljHSmUURHPVpzLJownRvgSxul2sneoOGTKR1qrXfO4WYkcz" alt="Program Kampus Tangguh STIE Hidayatullah Depok" class="w-full aspect-video object-cover border-b border-outline" data-stitch-original-src="6cdde61588494e3c===../../images/news_kampus_tangguh.jpg">
+                    <div class="p-gutter-md flex flex-col gap-gutter-xs">
+                      <span class="font-label text-label-sm text-primary uppercase">07 OKT 2026 · DEPOK</span>
+                      <h3 class="font-headline text-title-md text-on-surface">Bekali Mahasiswa TC40 Lewat Program Kampus Tangguh SIGAB</h3>
+                    </div>
+                  </article>
+
+                  <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full bg-surface border border-outline rounded-sm overflow-hidden flex flex-col">
+                    <img src="https://lh3.googleusercontent.com/aida/ALJJyrCV7QUJNj4Hy9WDo7dTBz0KeptwzIyWfJzsTi9QhsU9_qbTXJQ9iWUvwDVaIEDEip0Z48BWYxZJUeR6pIV_fkrZFd8N8KiHB3GKnsDF9Y9HMZni6oMbLC3VLSNURK1HoRbEcF-B_mibLxzlPGacY6NqJ9FxGtWh73zfCHP8FOtP1qtr7uZwvIvMq1Ml9l6VH56NGNiytn3BxyNRxyh6STxtBBXM68U5FPb2RMn0s9uF-MFXvQcj94LptIc" alt="Diklat Water Rescue SAR Hidayatullah Papua Barat" class="w-full aspect-video object-cover border-b border-outline" data-stitch-original-src="2d8bcd725776b737===../../images/news_water_rescue.jpg">
+                    <div class="p-gutter-md flex flex-col gap-gutter-xs">
+                      <span class="font-label text-label-sm text-primary uppercase">11 JAN 2026 · PAPUA BARAT</span>
+                      <h3 class="font-headline text-title-md text-on-surface">Diklat Water Rescue Perkuat Kesiapsiagaan Wilayah Timur</h3>
+                    </div>
+                  </article>
+                </div>
+              </div>
+            </div>
+
+            <!-- Right 5 Cols: Agenda Kegiatan -->
+            <div class="lg:col-span-5 flex flex-col gap-gutter-lg">
+              <div class="pb-gutter-md border-b border-outline">
+                <span class="font-label text-label-md text-primary uppercase" data-design-text-token="label-md">JADWAL TERDEKAT</span>
+                <h2 class="font-headline text-headline-lg text-on-surface mt-gutter-xs" data-design-text-token="headline-lg">Agenda &amp; Diklat</h2>
+              </div>
+
+              <div class="bg-surface border border-outline rounded-sm divide-y divide-outline-variant">
+                <div class="p-gutter-lg flex items-start gap-gutter-md">
+                  <div class="bg-charcoal text-on-charcoal px-gutter-sm py-gutter-xs rounded-sm text-center shrink-0 min-w-[56px]">
+                    <span class="font-headline text-title-lg block leading-none">12</span>
+                    <span class="font-label text-label-sm uppercase block mt-gutter-xs">JAN</span>
+                  </div>
+                  <div class="flex flex-col gap-gutter-xs">
+                    <span class="font-label text-label-sm text-primary uppercase">DIKLAT POTENSI SAR</span>
+                    <h3 class="font-headline text-title-md text-on-surface">Pelatihan Water &amp; Vertical Rescue Angkatan XII</h3>
+                    <p class="font-body text-body-md text-on-surface-variant">Pusdiklat SAR Hidayatullah, Gunung Sindur, Bogor</p>
+                  </div>
+                </div>
+
+                <div class="p-gutter-lg flex items-start gap-gutter-md">
+                  <div class="bg-paper text-on-paper border border-outline px-gutter-sm py-gutter-xs rounded-sm text-center shrink-0 min-w-[56px]">
+                    <span class="font-headline text-title-lg block leading-none">24</span>
+                    <span class="font-label text-label-sm uppercase block mt-gutter-xs">JAN</span>
+                  </div>
+                  <div class="flex flex-col gap-gutter-xs">
+                    <span class="font-label text-label-sm text-on-surface-variant uppercase">RAPAT KOORDINASI</span>
+                    <h3 class="font-headline text-title-md text-on-surface">Rakorwil Pengurus KSU &amp; Penetapan SHU 2026</h3>
+                    <p class="font-body text-body-md text-on-surface-variant">Kantor Pusat SAR Hidayatullah, Jakarta Timur</p>
+                  </div>
+                </div>
+
+                <div class="p-gutter-lg flex items-start gap-gutter-md">
+                  <div class="bg-paper text-on-paper border border-outline px-gutter-sm py-gutter-xs rounded-sm text-center shrink-0 min-w-[56px]">
+                    <span class="font-headline text-title-lg block leading-none">08</span>
+                    <span class="font-label text-label-sm uppercase block mt-gutter-xs">FEB</span>
+                  </div>
+                  <div class="flex flex-col gap-gutter-xs">
+                    <span class="font-label text-label-sm text-on-surface-variant uppercase">BAKTI SOSIAL · SIGAB</span>
+                    <h3 class="font-headline text-title-md text-on-surface">Simulasi Sekolah Aman Bencana &amp; Layanan Medis</h3>
+                    <p class="font-body text-body-md text-on-surface-variant">Kompleks Pendidikan Hidayatullah, Depok</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </section>
+
+      <!-- Band 5: Ekosistem KSU & Toko SAR Teaser (Charcoal Polarity) -->
+      <section id="ksu-toko" class="bg-charcoal text-on-charcoal">
+        <div class="max-w-[1280px] mx-auto px-gutter-lg py-section">
+          <div class="border border-charcoal-muted bg-charcoal-muted p-gutter-xl flex flex-col lg:flex-row lg:items-center justify-between gap-gutter-xl">
+            <div class="max-w-2xl flex flex-col gap-gutter-sm">
+              <span class="font-label text-label-md text-primary-container uppercase" data-design-text-token="label-md">EKOSISTEM EKONOMI MANDIRI RELAWAN</span>
+              <h2 class="font-headline text-headline-lg text-on-charcoal" data-design-text-token="headline-lg">Koperasi Serba Usaha (KSU) &amp; Toko Perlengkapan SAR</h2>
+              <p class="font-body text-body-lg text-outline" data-design-text-token="body-lg">
+                Anggota relawan terdaftar menikmati harga khusus perlengkapan taktis PDH/PDL, Buku Tabungan Digital (Pokok, Wajib, Sukarela), simulasi &amp; pengajuan pinjaman transparan, serta pembagian SHU otomatis setiap tahun buku.
+              </p>
+            </div>
+            <div class="flex flex-wrap items-center gap-gutter-md shrink-0">
+              <button type="button" onclick="openDaftarModal()" class="inline-flex items-center justify-center bg-primary text-on-primary px-gutter-lg py-gutter-sm min-h-[44px] rounded-sm font-body text-label-lg hover:bg-accent transition-colors duration-state-change">
+                <span data-design-text-token="label-lg">Gabung Anggota KSU</span>
+              </button>
+              <a href="../autentikasi/Autentikasi.html" class="inline-flex items-center justify-center bg-charcoal text-on-charcoal border border-outline px-gutter-lg py-gutter-sm min-h-[44px] rounded-sm font-body text-label-lg hover:bg-charcoal-muted transition-colors duration-state-change">
+                <span data-design-text-token="label-lg">Masuk Portal Anggota</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-charcoal text-on-charcoal border-t border-charcoal-muted">
+      <div class="max-w-[1280px] mx-auto px-gutter-lg py-gutter-lg flex flex-col sm:flex-row items-center justify-between gap-gutter-md">
+        <span class="font-body text-body-md text-outline">Copyright © 2026 SAR Hidayatullah Pusat &amp; Koperasi Serba Usaha (KSU).</span>
+        <span class="font-label text-label-sm text-outline uppercase tabular-nums">SK POTENSI BASARNAS: B/868/BNP.02.01/II/BSN-2022</span>
+      </div>
+    </footer>
+
+  </div>
+
+  <!-- Modal Donasi & Upload Bukti Transfer -->
+  <dialog id="modalDonasi" data-component-id="modal-standard" data-component-type="modal" data-component-variant="standard" aria-labelledby="modal-donasi-title" class="bg-surface text-on-surface border border-charcoal rounded-sm p-0 w-full max-w-lg backdrop:bg-charcoal/70">
+    <header class="flex items-start justify-between gap-gutter-md p-gutter-lg border-b border-outline bg-paper">
+      <div>
+        <span class="font-label text-label-sm text-primary uppercase">KONFIRMASI DONASI PROGRAM</span>
+        <h2 id="modal-donasi-title" class="font-headline text-title-lg text-on-surface mt-gutter-xs" data-design-text-token="title-lg">Salurkan Donasi</h2>
+      </div>
+      <button type="button" onclick="document.getElementById(&#39;modalDonasi&#39;).close()" aria-label="Tutup dialog" class="inline-flex items-center justify-center w-9 h-9 border border-outline bg-surface text-on-surface rounded-sm hover:border-charcoal">
+        <span class="material-symbols-outlined text-[20px]" aria-hidden="true">close</span>
+      </button>
+    </header>
+
+    <form onsubmit="submitDonasi(event)" class="p-gutter-lg flex flex-col gap-gutter-md">
+      <div class="bg-paper border border-outline p-gutter-md flex flex-col gap-gutter-xs">
+        <span class="font-label text-label-sm text-on-surface-variant uppercase">PROGRAM TUJUAN</span>
+        <span id="donasiProgramName" class="font-headline text-title-md text-on-surface">Operasional Posko &amp; Natura Relawan</span>
+        <span class="font-label text-label-md text-primary tabular-nums mt-gutter-xs">Rekening Resmi BSI: 712-345-6789 (a.n. KSU &amp; SAR Hidayatullah)</span>
+      </div>
+
+      <div>
+        <label for="inputNominal" class="block font-label text-label-sm text-on-surface-variant uppercase mb-gutter-xs">Nominal Donasi (Rp)</label>
+        <input id="inputNominal" type="number" min="10000" required class="w-full border border-outline rounded-sm px-gutter-md py-gutter-sm font-label text-body-md tabular-nums focus:border-primary focus:ring-primary" value="100000">
+      </div>
+
+      <div>
+        <label for="inputDonatur" class="block font-label text-label-sm text-on-surface-variant uppercase mb-gutter-xs">Nama Donatur / Hamba Allah</label>
+        <input id="inputDonatur" type="text" required placeholder="Contoh: Hamba Allah / Budi Santoso" class="w-full border border-outline rounded-sm px-gutter-md py-gutter-sm font-body text-body-md focus:border-primary focus:ring-primary">
+      </div>
+
+      <div>
+        <label for="inputBukti" class="block font-label text-label-sm text-on-surface-variant uppercase mb-gutter-xs">Unggah Bukti Transfer (JPG/PNG/PDF)</label>
+        <input id="inputBukti" type="file" accept=".jpg,.jpeg,.png,.pdf" class="w-full border border-outline rounded-sm p-gutter-xs font-body text-body-md bg-paper">
+      </div>
+
+      <div id="donasiSuccessMsg" hidden class="bg-success-container text-on-success-container p-gutter-md rounded-sm font-body text-body-md">
+        Terima kasih! Bukti donasi Anda telah dicatat dan menunggu verifikasi pengurus.
+      </div>
+
+      <footer class="flex items-center justify-end gap-gutter-sm pt-gutter-md border-t border-outline">
+        <button type="button" onclick="document.getElementById(&#39;modalDonasi&#39;).close()" class="inline-flex items-center justify-center bg-surface text-on-surface border border-charcoal px-gutter-md py-gutter-sm rounded-sm font-body text-label-lg hover:bg-paper">Batal</button>
+        <button type="submit" class="inline-flex items-center justify-center bg-primary text-on-primary px-gutter-lg py-gutter-sm rounded-sm font-body text-label-lg hover:bg-charcoal hover:text-on-charcoal">Kirim Konfirmasi</button>
+      </footer>
+    </form>
+  </dialog>
+
+  <!-- Modal Daftar Anggota Relawan -->
+  <dialog id="modalDaftar" data-component-id="modal-standard" data-component-type="modal" data-component-variant="standard" aria-labelledby="modal-daftar-title" class="bg-surface text-on-surface border border-charcoal rounded-sm p-0 w-full max-w-lg backdrop:bg-charcoal/70">
+    <header class="flex items-start justify-between gap-gutter-md p-gutter-lg border-b border-outline bg-paper">
+      <div>
+        <span class="font-label text-label-sm text-primary uppercase">REGISTRASI ANGGOTA KSU</span>
+        <h2 id="modal-daftar-title" class="font-headline text-title-lg text-on-surface mt-gutter-xs">Pendaftaran Relawan Baru</h2>
+      </div>
+      <button type="button" onclick="document.getElementById(&#39;modalDaftar&#39;).close()" aria-label="Tutup dialog" class="inline-flex items-center justify-center w-9 h-9 border border-outline bg-surface text-on-surface rounded-sm hover:border-charcoal">
+        <span class="material-symbols-outlined text-[20px]" aria-hidden="true">close</span>
+      </button>
+    </header>
+
+    <form onsubmit="submitDaftar(event)" class="p-gutter-lg flex flex-col gap-gutter-md">
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md">
+        <div>
+          <label for="daftarNama" class="block font-label text-label-sm text-on-surface-variant uppercase mb-gutter-xs">Nama Lengkap</label>
+          <input id="daftarNama" type="text" required placeholder="Sesuai KTP" class="w-full border border-outline rounded-sm px-gutter-md py-gutter-sm font-body text-body-md">
+        </div>
+        <div>
+          <label for="daftarNik" class="block font-label text-label-sm text-on-surface-variant uppercase mb-gutter-xs">NIK</label>
+          <input id="daftarNik" type="text" required placeholder="16 digit NIK" class="w-full border border-outline rounded-sm px-gutter-md py-gutter-sm font-label text-body-md tabular-nums">
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md">
+        <div>
+          <label for="daftarWa" class="block font-label text-label-sm text-on-surface-variant uppercase mb-gutter-xs">No. HP / WhatsApp</label>
+          <input id="daftarWa" type="tel" required placeholder="0812..." class="w-full border border-outline rounded-sm px-gutter-md py-gutter-sm font-label text-body-md tabular-nums">
+        </div>
+        <div>
+          <label for="daftarWilayah" class="block font-label text-label-sm text-on-surface-variant uppercase mb-gutter-xs">Cabang / Wilayah SAR</label>
+          <select id="daftarWilayah" class="w-full border border-outline rounded-sm px-gutter-md py-gutter-sm font-body text-body-md">
+            <option>DKI Jakarta &amp; Depok</option>
+            <option>Jawa Barat</option>
+            <option>Sumatera Utara</option>
+            <option>Nusa Tenggara Timur</option>
+            <option>Papua Barat</option>
+          </select>
+        </div>
+      </div>
+
+      <div id="daftarSuccessMsg" hidden class="bg-success-container text-on-success-container p-gutter-md rounded-sm font-body text-body-md">
+        Pendaftaran diterima dengan status <strong>Pending</strong>. Pengurus Koperasi akan memverifikasi data Anda dalam 1x24 jam.
+      </div>
+
+      <footer class="flex items-center justify-end gap-gutter-sm pt-gutter-md border-t border-outline">
+        <button type="button" onclick="document.getElementById(&#39;modalDaftar&#39;).close()" class="inline-flex items-center justify-center bg-surface text-on-surface border border-charcoal px-gutter-md py-gutter-sm rounded-sm font-body text-label-lg">Tutup</button>
+        <button type="submit" class="inline-flex items-center justify-center bg-primary text-on-primary px-gutter-lg py-gutter-sm rounded-sm font-body text-label-lg">Kirim Pendaftaran</button>
+      </footer>
+    </form>
+  </dialog>
+
+  <!-- Mobile Navigation Drawer -->
+  <dialog id="modalDrawer" data-component-id="modal-drawer" data-component-type="modal" data-component-variant="drawer" aria-labelledby="modal-drawer-title" class="bg-charcoal text-on-charcoal border-l border-charcoal-muted p-0 w-full max-w-sm min-h-screen ml-auto mr-0 my-0 backdrop:bg-charcoal/70">
+    <header class="flex items-center justify-between p-gutter-lg border-b border-charcoal-muted">
+      <h2 id="modal-drawer-title" class="font-headline text-title-lg text-on-charcoal">Menu Portal SAR</h2>
+      <button type="button" onclick="document.getElementById(&#39;modalDrawer&#39;).close()" aria-label="Tutup menu" class="inline-flex items-center justify-center w-9 h-9 border border-charcoal-muted text-on-charcoal rounded-sm">
+        <span class="material-symbols-outlined text-[20px]" aria-hidden="true">close</span>
+      </button>
+    </header>
+    <nav class="p-gutter-lg flex flex-col gap-gutter-sm">
+      <a href="#beranda" onclick="document.getElementById(&#39;modalDrawer&#39;).close()" class="font-body text-body-lg text-on-charcoal py-gutter-sm border-b border-charcoal-muted">Beranda</a>
+      <a href="#donasi" onclick="document.getElementById(&#39;modalDrawer&#39;).close()" class="font-body text-body-lg text-on-charcoal py-gutter-sm border-b border-charcoal-muted">Program Donasi</a>
+      <a href="#realisasi" onclick="document.getElementById(&#39;modalDrawer&#39;).close()" class="font-body text-body-lg text-on-charcoal py-gutter-sm border-b border-charcoal-muted">Laporan Realisasi</a>
+      <a href="#berita-agenda" onclick="document.getElementById(&#39;modalDrawer&#39;).close()" class="font-body text-body-lg text-on-charcoal py-gutter-sm border-b border-charcoal-muted">Berita &amp; Agenda</a>
+      <a href="#ksu-toko" onclick="document.getElementById(&#39;modalDrawer&#39;).close()" class="font-body text-body-lg text-on-charcoal py-gutter-sm border-b border-charcoal-muted">Toko SAR &amp; KSU</a>
+      <button type="button" onclick="document.getElementById(&#39;modalDrawer&#39;).close(); openDaftarModal();" class="mt-gutter-md bg-primary text-on-primary px-gutter-md py-gutter-sm rounded-sm font-body text-label-lg">Daftar Anggota Relawan</button>
+    </nav>
+  </dialog>
+
+  <script>
+    var selectedNominal = 100000;
+    var activeCategory = 'all';
+
+    function selectNominal(amount, btn) {
+      selectedNominal = amount;
+      var buttons = document.querySelectorAll('.nominal-btn');
+      buttons.forEach(function (el) {
+        el.classList.remove('bg-charcoal', 'text-on-charcoal', 'border-charcoal');
+        el.classList.add('bg-surface', 'text-on-surface', 'border-outline');
+      });
+      btn.classList.remove('bg-surface', 'text-on-surface', 'border-outline');
+      btn.classList.add('bg-charcoal', 'text-on-charcoal', 'border-charcoal');
+    }
+
+    function openDonasiModal(programName, nominal) {
+      document.getElementById('donasiProgramName').textContent = programName;
+      document.getElementById('inputNominal').value = nominal || 100000;
+      document.getElementById('donasiSuccessMsg').hidden = true;
+      document.getElementById('modalDonasi').showModal();
+    }
+
+    function submitDonasi(e) {
+      e.preventDefault();
+      document.getElementById('donasiSuccessMsg').hidden = false;
+    }
+
+    function openDaftarModal() {
+      document.getElementById('daftarSuccessMsg').hidden = true;
+      document.getElementById('modalDaftar').showModal();
+    }
+
+    function submitDaftar(e) {
+      e.preventDefault();
+      document.getElementById('daftarSuccessMsg').hidden = false;
+    }
+
+    function openLoginInfo() {
+      openDaftarModal();
+    }
+
+    function filterRealisasi(cat, btn) {
+      activeCategory = cat;
+      var buttons = document.querySelectorAll('.filter-cat-btn');
+      buttons.forEach(function (el) {
+        el.classList.remove('bg-charcoal', 'text-on-charcoal', 'border-charcoal');
+        el.classList.add('bg-surface', 'text-on-surface', 'border-outline');
+      });
+      btn.classList.remove('bg-surface', 'text-on-surface', 'border-outline');
+      btn.classList.add('bg-charcoal', 'text-on-charcoal', 'border-charcoal');
+      applyRealisasiFilters();
+    }
+
+    function applyRealisasiFilters() {
+      var month = document.getElementById('monthFilter').value;
+      var rows = document.querySelectorAll('#realisasiBody tr');
+      rows.forEach(function (row) {
+        var rowCat = row.getAttribute('data-cat');
+        var rowMonth = row.getAttribute('data-month');
+        var catMatch = activeCategory === 'all' || rowCat === activeCategory;
+        var monthMatch = month === 'all' || rowMonth === month;
+        row.hidden = !(catMatch && monthMatch);
+      });
+    }
+  </script>
+
+
+</body></html>

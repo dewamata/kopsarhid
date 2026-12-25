@@ -1,0 +1,6 @@
+{
+  "name": "KSU SAR Hidayatullah",
+  "description": "Portal publik donasi, toko perlengkapan SAR, buku tabungan digital anggota, panel pengurus & admin, serta portal mobile relawan lapangan KSU SAR Hidayatullah.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
